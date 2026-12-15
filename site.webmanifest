@@ -1,0 +1,18 @@
+{
+  "name": "The 25-Light-Year Neighborhood",
+  "short_name": "25-LY Atlas",
+  "description": "An interactive isometric atlas of every catalogued star, brown dwarf and white dwarf within 25 light-years of the Sun.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04070d",
+  "theme_color": "#04070d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
