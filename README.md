@@ -2,6 +2,9 @@
 
 An interactive isometric map and coordinate catalog of every catalogued star, brown dwarf and white dwarf within **25 light-years** of the Sun.
 
+**Live website:** <https://marechalsky.github.io/nearby-stars-25ly/>  
+**GitHub repository:** <https://github.com/MarechalSky/nearby-stars-25ly>
+
 ![Preview of the interactive isometric map](preview.png)
 
 ## Open it
@@ -145,7 +148,7 @@ $py = "C:\Users\ASUS\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\p
 
 This folder is the whole website. There is no build step and no server-side code, so any static host will work.
 
-- **GitHub Pages:** create a repository, put the contents of this folder at its root and enable Pages for the default branch. `.nojekyll` is already included.
+- **GitHub Pages (current deployment):** published from the `main` branch root at <https://marechalsky.github.io/nearby-stars-25ly/> with HTTPS enforced. To update it, commit the changed files to `main` in the repository above.
 - **Netlify:** drag this folder onto Netlify Drop, or connect the repository with publish directory `.`.
 - **Cloudflare Pages:** connect the repository, leave the build command empty and set the output directory to `.`.
 - **Any web host / nginx / Apache:** upload the folder. `index.html` is the front page.
@@ -157,7 +160,7 @@ To preview it locally with Python:
 # then open http://127.0.0.1:8787/
 ```
 
-Serve the site over HTTPS once it is on a real host. After assigning a domain, replace the relative `og:image` URL in `index.html` with the absolute URL of `preview.png` and add a canonical link if you want social previews and search indexing to be fully specified.
+The deployed page already includes a canonical URL and absolute `og:image` pointing at the GitHub Pages address. If you move it to a custom domain, update those tags in `scripts/viewer_template.html` and rebuild, or edit them directly in `index.html`.
 
 ## Source data notes
 
