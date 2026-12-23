@@ -1,0 +1,4 @@
+belt,model_radius_au,model_width_au,model_vertical_half_thickness_au,inclination_deg,longitude_of_node_deg,source,note
+Inner warm belt,3.0,1.5,0.35,33.7,-1.1,"Backman et al. 2009; Su et al. 2017","Roughly 3 AU silicate dust; width (~25% of radius) is illustrative; assumed coplanar with the outer belt"
+Intermediate belt,20.0,6.0,1.0,33.7,-1.1,"Backman et al. 2009","Roughly 20 AU; width is illustrative; assumed coplanar with the outer belt"
+Outer cold belt,69.6,10.5,1.8,33.7,-1.1,"Booth et al. 2017; Pearce et al. 2023","ALMA ring mid-radius 69.6 AU, width 10.5 AU, inclination 33.7 deg, node -1.1 deg; parent main ring extends roughly 35-90 AU"

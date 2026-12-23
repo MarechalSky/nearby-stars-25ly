@@ -18,10 +18,14 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 | `index.html` | The interactive viewer — open this first |
 | `preview.png` | A 1440 × 900 preview of the default view |
 | `preview-system.png` | Preview of the Alpha Centauri AB system view |
+| `preview-candidate.png` | Preview of the Rigil Kentaurus b candidate-host view |
+| `preview-exoplanet.png` | Preview of the AEgir + Epsilon Eridani dust-belt view |
 | `icon.svg`, `site.webmanifest` | Site icon and installable-web-app metadata |
 | `data/nearby_objects_25ly.csv` | The complete object list with distances, RA/Dec, X/Y/Z and source fields |
 | `data/nearby_objects_25ly.json` | The same catalog plus metadata, ready for other tools |
 | `data/star_systems_25ly.csv` | One row per system, with member counts and members |
+| `data/exoplanets_25ly.csv` | Experimental exoplanet entries (AEgir and the Candidate 1 planet) |
+| `data/epsilon_eridani_dust_belts.csv` | Radial geometry and sources for the three Epsilon Eridani dust tori |
 | `README.md` | This document |
 
 ## What is included
@@ -33,6 +37,7 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 - **9 white dwarfs**
 - **1 Sun** at the origin of the coordinate frame
 - **41 multiple systems** among the 156. Proxima Centauri is its own system; **Alpha Centauri AB** contains only Rigil Kentaurus (A) and Toliman (B).
+- Two experimental exoplanet entries sit outside the 212-object stellar count: **AEgir** and **Rigil Kentaurus b (Candidate 1)**.
 
 The nearest object is **Proxima Centauri** at 4.2465 ly. The farthest object just inside the limit is **WISE J2354+0240** at 24.9700 ly. The median distance is 18.91 ly.
 
@@ -80,7 +85,8 @@ The viewer is an orthographic renderer. Its default camera is at azimuth **45.0�
 - **Filter:** object-type chips and the maximum-distance slider
 - **Multiple systems:** one marker is drawn per system; a thin outer ring marks a multiple system. Click the marker, then pick another component under **In this system**.
 - **Centre in view:** moves the camera target to the selected object; **Sun** returns it to the origin
-- **Show System:** appears for every multiple-star system. It opens a full-screen 3D orbit view; **Back to map** (or Esc) restores the previous map state exactly. The full real-element orbit is compiled for **Alpha Centauri AB**; other multiples show their component list until orbit data is added.
+- **Show System:** appears for every multiple-star system and for the single exoplanet host Epsilon Eridani. It opens a full-screen 3D orbit view; **Back to map** restores the previous map state exactly. Esc steps back from a planet to its host, then from the host to the binary system, then closes. The full real-element binary orbit is compiled for **Alpha Centauri AB**; other multiples show their component list until orbit data is added.
+- **Exoplanets:** for **Epsilon Eridani** (single star) press **Show System**; for **Alpha Centauri AB** press **Show System** and double-click **Rigil Kentaurus A** (or use the button in the right panel). Click a planet marker or its panel chip to replace the panel with the planet’s data; the back links/Esc step back to the star, then the system. The main map state is untouched throughout.
 - **Aa:** toggles the ambient label layer (the selected and hovered labels remain)
 - **Save PNG:** downloads whatever the canvas currently shows
 - **Keyboard:** `/` focuses the search box; `R` resets the view
@@ -90,6 +96,15 @@ The left list shows every object sorted by distance. The right panel opens on Pr
 ### System view
 
 For **Alpha Centauri AB**, the system view uses the Akeson et al. (2021) orbital elements (semi-major axis 23.299 AU, eccentricity 0.51947, inclination 79.243°, node 205.073°, argument of periastron 231.519°, periastron epoch 1955.564, period 79.762 yr). Both barycentric orbits and the current stellar positions are drawn in AU. The default camera is on the Earth side of the sky plane, with north up and east left; drag to tilt/rotate and scroll to zoom.
+
+### Exoplanets and dust belts (experimental)
+
+The experimental exoplanet layer currently covers **Epsilon Eridani** and **Alpha Centauri AB**:
+
+- **AEgir (Epsilon Eridani b)** — confirmed; a = 3.53 AU, e = 0.06, i = 40°, Ω = 186°, ω = 268°, T₀ = 58017 MJD (2017.7205), P = 7.33 yr, M = 1.00 M_J (Thompson et al. 2025, arXiv:2502.20561). Its orbit is drawn opaque.
+- **Rigil Kentaurus b / Candidate 1 (Alpha Centauri Ab)** — unconfirmed; a = 1.64 AU, e = 0.33, i = 41°, P = 2.022 yr from Beichman et al. 2025 (arXiv:2508.03814). The published paper does not give a unique node/ω/T₀; the values shown (Ω = 54.74°, ω = 212.41°, T₀ = 2017.494) are one representative fit to its two published imaging epochs (C1 in 2019 and S1 in 2024). Its orbit is drawn semi-transparent.
+
+Epsilon Eridani’s debris belts are rendered as folded, volumetric tori at 3 AU, 20 AU and 69.6 AU. The outer belt uses the ALMA geometry (radius 69.6 ± 0.3 AU, width 10.5 ± 0.5 AU, i = 33.7° ± 0.5°, Ω = −1.1° ± 1.0°; Booth et al. 2017; Pearce et al. 2023); the inner/middle radii are from Spitzer work (Backman et al. 2009; Su et al. 2017), with illustrative widths and all belts assumed coplanar. Their opacity fades in with a staggered transition when the exoplanet view opens, and they remain highly translucent.
 
 ## Catalog columns
 

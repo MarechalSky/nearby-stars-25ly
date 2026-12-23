@@ -1,0 +1,3 @@
+planet,host_star,host_system,status,semi_major_axis_au,eccentricity,inclination_deg,longitude_of_node_deg,argument_of_periastron_deg,periastron_epoch_year,periastron_epoch_mjd,orbital_period_yr,mass,radius,equilibrium_temperature_K,discovery_method,reference
+AEgir,Epsilon Eridani,Epsilon Eridani,confirmed,3.53,0.06,40.0,186.0,268.0,2017.7205,58017,7.33,1.00 M_J,,,Radial velocity + Hipparcos/FGS/Gaia astrometry,"Thompson et al. 2025, arXiv:2502.20561"
+Rigil Kentaurus b,Rigil Kentaurus,Alpha Centauri AB,candidate,1.64,0.33,41.0,54.74,212.41,2017.494,,2.022,90-150 M_Earth,1.0-1.1 R_J,225,Direct imaging (VLT/NEAR and JWST/MIRI),"Beichman et al. 2025, arXiv:2508.03814 (a,e,i); orientation is a representative fit to C1+S1 astrometry"

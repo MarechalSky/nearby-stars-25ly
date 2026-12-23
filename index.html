@@ -1713,6 +1713,18 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
+.planet-chip .planet-flag {
+  margin-left: 1px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+  color: #7385a6;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
   </style>
 </head>
 <body>
@@ -1882,7 +1894,7 @@ input[type="range"]::-moz-range-thumb {
           <button class="icon-btn" id="sysZoomOut" type="button" aria-label="Zoom out">−</button>
         </div>
         <div class="tooltip" id="systemTip" hidden></div>
-        <div class="stage-hint">Drag to orbit<span>·</span>Scroll to zoom</div>
+        <div class="stage-hint" id="systemHint">Drag to orbit<span>·</span>Scroll to zoom</div>
         <div class="system-empty" id="systemEmpty" hidden>
           <strong>3D orbital elements not compiled yet</strong>
           This system is listed with multiple catalog components, but a published orbit has not been added to the site data.
@@ -1941,6 +1953,109 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
       period: 79.762,
       referenceEpoch: 2019.5,
       reference: "Akeson et al. 2021, arXiv:2104.10086, Table 8",
+    },
+  };
+
+  // Experimental exoplanet systems.  Candidate 1's orientation is one
+  // representative fit to the two published imaging epochs using the paper's
+  // mean a/e/i; the planet is unconfirmed, so its orbit is drawn translucent.
+  const EXO_HOSTS = {
+    "Epsilon Eridani": {
+      system: "Epsilon Eridani",
+      star: "Epsilon Eridani",
+      label: "Epsilon Eridani",
+      direct: true,
+      planets: [
+        {
+          id: "aegir",
+          name: "AEgir",
+          alt: "Epsilon Eridani b",
+          status: "confirmed",
+          confirmed: true,
+          color: "#65d6ff",
+          massMj: 1.0,
+          aAU: 3.53,
+          e: 0.06,
+          i: 40.0,
+          node: 186.0,
+          omega: 268.0,
+          T0: 2017.7205,
+          period: 7.33,
+          method: "Radial velocity + Hipparcos/FGS/Gaia astrometry",
+          reference: "Thompson et al. 2025, arXiv:2502.20561 (full fit)",
+          referenceUrl: "https://arxiv.org/abs/2502.20561",
+        },
+      ],
+      belts: [
+        {
+          id: "inner",
+          name: "Inner warm belt",
+          radius: 3.0,
+          halfWidth: 0.75,
+          halfHeight: 0.35,
+          inclination: 33.7,
+          node: -1.1,
+          color: "#efbd8b",
+          density: 0.42,
+          note: "≈3 AU silicate dust (Spitzer); width ≈25% of radius",
+        },
+        {
+          id: "middle",
+          name: "Intermediate belt",
+          radius: 20.0,
+          halfWidth: 3.0,
+          halfHeight: 1.0,
+          inclination: 33.7,
+          node: -1.1,
+          color: "#dda36e",
+          density: 0.38,
+          note: "≈20 AU (Spitzer); width illustrative",
+        },
+        {
+          id: "outer",
+          name: "Outer cold belt",
+          radius: 69.6,
+          halfWidth: 5.25,
+          halfHeight: 1.8,
+          inclination: 33.7,
+          node: -1.1,
+          color: "#c99b73",
+          density: 0.34,
+          note: "ALMA mid-radius 69.6 AU, width 10.5 AU; parent main ring 35–90 AU",
+        },
+      ],
+    },
+    "Rigil Kentaurus": {
+      system: "Alpha Centauri AB",
+      star: "Rigil Kentaurus",
+      label: "Rigil Kentaurus (A)",
+      direct: false,
+      planets: [
+        {
+          id: "rigil-kentaurus-b",
+          name: "Rigil Kentaurus b",
+          alt: "Alpha Centauri Ab · Candidate 1 (S1 + C1)",
+          status: "candidate",
+          confirmed: false,
+          color: "#c7a8ff",
+          massEarthMin: 90,
+          massEarthMax: 150,
+          radiusRjMin: 1.0,
+          radiusRjMax: 1.1,
+          teqK: 225,
+          aAU: 1.64,
+          e: 0.33,
+          i: 41.0,
+          node: 54.74,
+          omega: 212.41,
+          T0: 2017.494,
+          period: 2.022,
+          method: "Direct imaging (VLT/NEAR and JWST/MIRI)",
+          reference: "Beichman et al. 2025, arXiv:2508.03814 (a,e,i + C1/S1 astrometry)",
+          referenceUrl: "https://arxiv.org/abs/2508.03814",
+        },
+      ],
+      belts: [],
     },
   };
 
@@ -2452,6 +2567,7 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
         <li><em>X</em> points to RA 0h, <em>Y</em> to RA 6h, and <em>Z</em> to the north celestial pole. The Sun sits at the origin.</li>
         <li>One marker is drawn per system. A thin outer ring means the system has multiple catalogued components; click a marker, then choose a component in the panel.</li>
         <li>For a multiple system, use <em>Show System</em> to open the AU-scale interface. Alpha Centauri AB has a full 3D orbit from published Keplerian elements; exiting returns you to the exact map state.</li>
+        <li>Experimental exoplanets: open Epsilon Eridani with <em>Show System</em>; for Alpha Centauri AB, double-click Rigil Kentaurus A. Click a planet for its data. AEgir’s translucent debris tori fade in around Epsilon Eridani.</li>
         <li>Drag to orbit, scroll to zoom, shift-drag (or right-drag) to pan. <em>Reset view</em> returns to the true isometric axis, where X, Y and Z are equally foreshortened.</li>
         <li>Exoplanets are not separate points at this scale; they share their host star’s position. Notes in each record mention confirmed or candidate planets.</li>
       </ul>
@@ -2588,7 +2704,7 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
           <span>${isSun ? "Centre on Sun" : "Centre in view"}</span>
         </button>
         ${isSun ? "" : `<button class="btn small" type="button" id="sunBtn" title="Return the camera target to the Sun">Sun</button>`}
-        ${o.system_members > 1 ? `<button class="btn small" type="button" id="showSystemBtn" title="Open the 3D orbit view for this system">Show System</button>` : ""}
+        ${o.system_members > 1 || EXO_HOSTS[o.system] ? `<button class="btn small" type="button" id="showSystemBtn" title="Open the 3D orbit view for this system">Show System</button>` : ""}
       </div>
 
       <div class="section-label">Properties</div>
@@ -3485,7 +3601,9 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
       if (sysView) {
         if (e.key === "Escape") {
           e.preventDefault();
-          closeSystemView();
+          if (sysView.activePlanet) clearPlanet();
+          else if (sysView.view === "star" && EXO_HOSTS[sysView.star]?.system !== sysView.star) returnToSystem();
+          else closeSystemView();
         }
         return;
       }
@@ -3596,6 +3714,14 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
     return OBJECTS.find((o) => o.name === name);
   }
 
+  function exoHostsForSystem(system) {
+    return Object.values(EXO_HOSTS).filter((host) => host.system === system);
+  }
+
+  function formatNumberRange(min, max, digits = 2) {
+    return min === max ? Number(min).toFixed(digits) : `${Number(min).toFixed(digits)}–${Number(max).toFixed(digits)}`;
+  }
+
   function systemPanelHTML(system, members, orbit, geometry) {
     const primary = orbit ? objectByName(orbit.primaryName) : null;
     const secondary = orbit ? objectByName(orbit.secondaryName) : null;
@@ -3623,6 +3749,20 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
 
     const d = geometry.orbit;
     const prop = (key, val) => `<div class="prop-row"><div class="prop-key">${key}</div><div class="prop-val">${val}</div></div>`;
+    const exoHosts = exoHostsForSystem(system);
+    const exoplanetSection = exoHosts.length
+      ? `<div class="section-label">Exoplanets</div>
+        <div class="member-chips">
+          ${exoHosts
+            .map(
+              (host) =>
+                `<button class="member-chip" type="button" data-star="${esc(host.star)}"><i style="--dot:${host.planets[0]?.color || "#c7a8ff"}" aria-hidden="true"></i>${esc(host.label)}</button>`
+            )
+            .join("")}
+        </div>
+        <div class="system-sub">Double-click the host star in the 3D view to open its exoplanet system.</div>`
+      : "";
+
     return `<div class="eyebrow">3D orbit</div>
       <h3>${esc(system)}</h3>
       <div class="system-sub">Barycentric Keplerian orbits from published visual-binary elements. Current positions are evaluated for ${geometry.year.toFixed(2)}.</div>
@@ -3641,12 +3781,257 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
         ${prop("Current separation", `${geometry.separation.toFixed(2)} AU<small>3D distance; ${geometry.projectedArcsec.toFixed(3)}″ projected on the sky</small>`)}
       </div>
       <div class="section-label">Reference</div>
-      <div class="source-line"><a class="source-link" href="https://arxiv.org/abs/2104.10086" target="_blank" rel="noopener noreferrer">${esc(d.reference)} ↗</a><br>A = ${esc(orbit.primaryName)} · B = ${esc(orbit.secondaryName)}; relative orbit converted to AU with the paper’s parallax.</div>`;
+      <div class="source-line"><a class="source-link" href="https://arxiv.org/abs/2104.10086" target="_blank" rel="noopener noreferrer">${esc(d.reference)} ↗</a><br>A = ${esc(orbit.primaryName)} · B = ${esc(orbit.secondaryName)}; relative orbit converted to AU with the paper’s parallax.</div>
+      ${exoplanetSection}`;
+  }
+
+  function planetGeometry(planet, year) {
+    const points = [];
+    const N = 320;
+    const aAU = planet.aAU;
+    for (let k = 0; k < N; k += 1) points.push(relativeOrbit(planet, (k / N) * TAU));
+    const M = (((year - planet.T0) / planet.period) % 1) * TAU;
+    const E = solveKepler(M, planet.e);
+    const nu = 2 * Math.atan2(Math.sqrt(1 + planet.e) * Math.sin(E / 2), Math.sqrt(1 - planet.e) * Math.cos(E / 2));
+    const current = relativeOrbit(planet, nu);
+    return { points, current, radius: Math.hypot(...current), maxR: aAU * (1 + planet.e), planet };
+  }
+
+  // Disk local (x,y,z) -> sky frame (north, east, toward Earth).
+  function dustPoint(belt, phi, theta) {
+    const r = belt.radius + belt.halfWidth * Math.cos(theta);
+    const h = belt.halfHeight * Math.sin(theta);
+    const inc = belt.inclination * DEG;
+    const node = belt.node * DEG;
+    const xd = r * Math.cos(phi);
+    const yd = r * Math.sin(phi);
+    const ci = Math.cos(inc);
+    const si = Math.sin(inc);
+    const co = Math.cos(node);
+    const so = Math.sin(node);
+    const x = xd * co - yd * so * ci + h * so * si;
+    const y = xd * so + yd * co * ci - h * co * si;
+    const zAway = yd * si + h * ci;
+    return [x, y, -zAway];
+  }
+
+  function buildDustRings(belt) {
+    const rings = [];
+    const radialLayers = belt.radius > 50 ? 24 : 14;
+    const verticalLayers = belt.radius > 50 ? 7 : 4;
+    const segments = belt.radius > 50 ? 128 : belt.radius > 10 ? 96 : 64;
+    for (let ir = 0; ir < radialLayers; ir += 1) {
+      const f = ((ir + 0.5) / radialLayers) * 2 - 1;
+      const dr = belt.halfWidth * f;
+      const dzMax = belt.halfHeight * Math.sqrt(Math.max(0, 1 - f * f));
+      for (let iv = 0; iv < verticalLayers; iv += 1) {
+        const g = ((iv + 0.5) / verticalLayers) * 2 - 1;
+        const dz = dzMax * g;
+        const ring = [];
+        for (let s = 0; s < segments; s += 1) {
+          const phi = (s / segments) * TAU;
+          const r = belt.radius + dr;
+          const inc = belt.inclination * DEG;
+          const node = belt.node * DEG;
+          const xd = r * Math.cos(phi);
+          const yd = r * Math.sin(phi);
+          const ci = Math.cos(inc);
+          const si = Math.sin(inc);
+          const co = Math.cos(node);
+          const so = Math.sin(node);
+          const x = xd * co - yd * so * ci + dz * so * si;
+          const y = xd * so + yd * co * ci - dz * co * si;
+          const zAway = yd * si + dz * ci;
+          ring.push([x, y, -zAway]);
+        }
+        rings.push(ring);
+      }
+    }
+    return rings;
+  }
+
+  function planetStatusText(planet) {
+    return planet.confirmed ? "confirmed" : "candidate";
+  }
+
+  function planetChipHTML(planet, current = false) {
+    return `<button class="member-chip planet-chip${current ? " current" : ""}" type="button" data-planet="${planet.id}"><i style="--dot:${planet.color}" aria-hidden="true"></i>${esc(planet.name)}<span class="planet-flag">${planetStatusText(planet)}</span></button>`;
+  }
+
+  function starPanelHTML(host) {
+    const obj = objectByName(host.star);
+    const distance = obj ? obj.distance_ly : 0;
+    const sysLine = host.system === host.star ? "Single-star system" : `${host.system} system`;
+    const dust = host.belts.length
+      ? `<div class="section-label">Debris belts</div>
+        ${host.belts
+          .map(
+            (belt) =>
+              `<div class="system-member"><i style="--dot:${belt.color}" aria-hidden="true"></i><span>${esc(belt.name)}<br><small>${esc(belt.note)}</small></span><small>${belt.radius.toFixed(1)} AU</small></div>`
+          )
+          .join("")}
+        <div class="notes">All three belts are assumed coplanar with the main ring. The outer geometry uses the ALMA ring; inner and intermediate belt widths are poorly constrained and drawn illustratively.</div>`
+      : "";
+    return `<div class="eyebrow">Host star</div>
+      <h3>${esc(host.label)}</h3>
+      <div class="system-sub">${esc(obj?.spectral_type || "")} · ${Number(distance).toFixed(4)} ly · ${esc(sysLine)}</div>
+      ${host.system !== host.star ? `<button class="back-btn" type="button" data-view="system">← ${esc(host.system)} system</button>` : ""}
+      <div class="section-label">Exoplanets</div>
+      <div class="member-chips">${host.planets.map((p) => planetChipHTML(p)).join("")}</div>
+      <div class="system-sub">Click a planet on the 3D view or above to replace this panel with its data.</div>
+      ${dust}
+      <div class="section-label">Host star</div>
+      <div class="prop-list">
+        <div class="prop-row"><div class="prop-key">Spectral type</div><div class="prop-val">${esc(obj?.spectral_type || "not listed")}</div></div>
+        <div class="prop-row"><div class="prop-key">Distance</div><div class="prop-val">${Number(distance).toFixed(4)} ly</div></div>
+        <div class="prop-row"><div class="prop-key">Mass</div><div class="prop-val">${obj?.mass_msun != null ? `${Number(obj.mass_msun).toFixed(3)} M☉` : "not listed"}</div></div>
+        <div class="prop-row"><div class="prop-key">Constellation</div><div class="prop-val">${esc(obj?.constellation || "—")}</div></div>
+      </div>
+      <div class="source-line">Exoplanet and debris-belt references are shown with each object.</div>`;
+  }
+
+  function planetPanelHTML(host, planet, geometry) {
+    const prop = (key, val) => `<div class="prop-row"><div class="prop-key">${key}</div><div class="prop-val">${val}</div></div>`;
+    const mass = planet.massMj != null
+      ? `${Number(planet.massMj).toFixed(2)} M_J`
+      : `${formatNumberRange(planet.massEarthMin, planet.massEarthMax, 0)} M⊕`;
+    const radius = planet.radiusRjMin != null
+      ? `${formatNumberRange(planet.radiusRjMin, planet.radiusRjMax, 1)} R_J`
+      : "not listed";
+    const temperature = planet.teqK != null ? `≈${planet.teqK} K` : "not listed";
+    return `<button class="back-btn" type="button" data-view="star">← ${esc(host.label)}</button>
+      <div class="eyebrow">Exoplanet · ${planetStatusText(planet)}</div>
+      <h3>${esc(planet.name)}</h3>
+      <div class="system-sub">${esc(planet.alt || "")}<br>Host: ${esc(host.label)}${host.system !== host.star ? ` · ${esc(host.system)}` : ""}</div>
+      <div class="notes">${planet.confirmed ? "Confirmed planet; its orbit is drawn opaque." : "Unconfirmed candidate; its orbit and marker are drawn semi-transparent."}</div>
+      <div class="section-label">Orbital elements</div>
+      <div class="prop-list">
+        ${prop("Status", planet.confirmed ? "Confirmed" : "Candidate (unconfirmed)")}
+        ${prop("Semi-major axis a", `${planet.aAU.toFixed(3)} AU`)}
+        ${prop("Eccentricity e", planet.e.toFixed(3))}
+        ${prop("Inclination i", `${planet.i.toFixed(2)}°`)}
+        ${prop("Longitude of node Ω", `${planet.node.toFixed(2)}°`)}
+        ${prop("Argument of periastron ω", `${planet.omega.toFixed(2)}°`)}
+        ${prop("Periastron epoch T₀", planet.T0.toFixed(3))}
+        ${prop("Orbital period P", `${planet.period.toFixed(3)} yr`)}
+        ${prop("Current modeled distance", `${geometry.radius.toFixed(2)} AU from ${esc(host.label)}`)}
+      </div>
+      <div class="section-label">Physical data</div>
+      <div class="prop-list">
+        ${prop("Mass", mass)}
+        ${prop("Radius", radius)}
+        ${prop("Equilibrium temperature", temperature)}
+        ${prop("Method", esc(planet.method))}
+      </div>
+      <div class="section-label">Reference</div>
+      <div class="source-line"><a class="source-link" href="${esc(planet.referenceUrl)}" target="_blank" rel="noopener noreferrer">${esc(planet.reference)} ↗</a>${!planet.confirmed ? "<br>Orientation (Ω, ω, T₀) is one representative fit to the two published imaging epochs using the paper’s mean a, e, i." : ""}</div>`;
+  }
+
+  function renderSystemPanel() {
+    if (!sysView) return;
+    if (sysView.view === "star") {
+      const host = EXO_HOSTS[sysView.star];
+      if (sysView.activePlanet) {
+        const index = host.planets.findIndex((p) => p.id === sysView.activePlanet);
+        if (index >= 0) {
+          systemPanelEl.innerHTML = planetPanelHTML(host, host.planets[index], sysView.planetGeometry[index]);
+          return;
+        }
+      }
+      systemPanelEl.innerHTML = starPanelHTML(host);
+      return;
+    }
+    const members = SYSTEM_MEMBERS.get(sysView.system) || [];
+    systemPanelEl.innerHTML = systemPanelHTML(sysView.system, members, sysView.orbit, sysView.geometry);
+  }
+
+  function updateSystemChrome() {
+    if (!sysView) return;
+    const members = SYSTEM_MEMBERS.get(sysView.system) || [];
+    const host = sysView.view === "star" ? EXO_HOSTS[sysView.star] : null;
+    const hint = document.getElementById("systemHint");
+    if (host) {
+      const planet = sysView.activePlanet ? host.planets.find((p) => p.id === sysView.activePlanet) : null;
+      if (planet) {
+        systemNameEl.textContent = planet.name;
+        systemEyebrowEl.textContent = `Exoplanet · ${planetStatusText(planet)} · ${host.label}`;
+      } else {
+        systemNameEl.textContent = host.label;
+        systemEyebrowEl.textContent = host.system === host.star ? "Exoplanet system" : `${host.system} · host star`;
+      }
+      if (hint) {
+        hint.innerHTML = "Drag to orbit<span>·</span>Scroll to zoom<span>·</span>Click a planet for details";
+      }
+      systemEmptyEl.hidden = true;
+      systemEarthViewEl.disabled = false;
+    } else {
+      systemNameEl.textContent = sysView.system;
+      const distance = members.length ? (members[0].system_distance_ly ?? members[0].distance_ly) : 0;
+      systemEyebrowEl.textContent = `System view · ${members.length} components · ${Number(distance).toFixed(4)} ly`;
+      const hosts = exoHostsForSystem(sysView.system);
+      if (hint) {
+        hint.innerHTML = hosts.length
+          ? `Drag to orbit<span>·</span>Scroll to zoom<span>·</span>Double-click ${esc(hosts[0].label)} for exoplanets`
+          : "Drag to orbit<span>·</span>Scroll to zoom";
+      }
+      systemEmptyEl.hidden = Boolean(sysView.orbit);
+      systemEarthViewEl.disabled = !sysView.orbit;
+    }
+  }
+
+  function enterStarFocus(starName, { resetCam = true } = {}) {
+    const host = EXO_HOSTS[starName];
+    if (!host || !sysView) return;
+    sysView.view = "star";
+    sysView.star = starName;
+    sysView.activePlanet = null;
+    sysView.transitionStart = performance.now();
+    if (resetCam) sysView.cam = { ...SYSTEM_EARTH };
+    lastSysClick = null;
+    sysView.planetGeometry = host.planets.map((planet) => planetGeometry(planet, sysView.year));
+    sysView.dustRings = host.belts.map((belt) => buildDustRings(belt));
+    const maxPlanet = Math.max(0, ...sysView.planetGeometry.map((g) => g.maxR));
+    const maxBelt = Math.max(0, ...host.belts.map((b) => b.radius + b.halfWidth));
+    sysView.starViewRadius = Math.max(1, maxPlanet, maxBelt) * 1.16;
+    updateSystemChrome();
+    renderSystemPanel();
+  }
+
+  function returnToSystem() {
+    if (!sysView || sysView.view !== "star") return;
+    sysView.view = "system";
+    sysView.star = null;
+    sysView.activePlanet = null;
+    sysView.cam = { ...SYSTEM_EARTH };
+    lastSysClick = null;
+    updateSystemChrome();
+    renderSystemPanel();
+  }
+
+  function selectPlanet(planetId) {
+    if (!sysView || sysView.view !== "star") return;
+    const host = EXO_HOSTS[sysView.star];
+    const index = host.planets.findIndex((p) => p.id === planetId);
+    if (index < 0) return;
+    sysView.activePlanet = planetId;
+    const geo = sysView.planetGeometry[index];
+    sysView.cam.zoom = clamp(sysView.starViewRadius / Math.max(1, geo.maxR * 1.35), 1, 8);
+    updateSystemChrome();
+    renderSystemPanel();
+  }
+
+  function clearPlanet() {
+    if (!sysView) return;
+    sysView.activePlanet = null;
+    sysView.cam.zoom = 1;
+    updateSystemChrome();
+    renderSystemPanel();
   }
 
   function openSystemView(system) {
     const members = SYSTEM_MEMBERS.get(system) || [];
-    if (members.length < 2) return;
+    const directHost = EXO_HOSTS[system] && EXO_HOSTS[system].direct && members.length === 1 ? EXO_HOSTS[system] : null;
+    if (members.length < 2 && !directHost) return;
     const orbit = ORBIT_DATA[system] || null;
     const year = decimalYear(new Date());
     sysPausedAt = performance.now();
@@ -3657,14 +4042,21 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
       geometry: orbit ? systemGeometry(orbit, year) : null,
       cam: { ...SYSTEM_EARTH },
       previousFocus: document.activeElement,
+      view: "system",
+      star: null,
+      activePlanet: null,
+      transitionStart: performance.now(),
+      planetGeometry: [],
+      dustRings: [],
+      starViewRadius: 1,
     };
-    systemNameEl.textContent = system;
-    const distance = members[0].system_distance_ly ?? members[0].distance_ly;
-    systemEyebrowEl.textContent = `System view · ${members.length} components · ${distance.toFixed(4)} ly`;
-    systemPanelEl.innerHTML = systemPanelHTML(system, members, orbit, sysView.geometry);
-    systemEmptyEl.hidden = Boolean(orbit);
-    systemEarthViewEl.disabled = !orbit;
     systemViewEl.hidden = false;
+    if (directHost) {
+      enterStarFocus(directHost.star, { resetCam: true });
+    } else {
+      updateSystemChrome();
+      renderSystemPanel();
+    }
     resizeSystemCanvas();
     systemBackEl.focus();
   }
@@ -3674,6 +4066,7 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
     if (state.anim) state.anim.t0 += performance.now() - sysPausedAt;
     const previous = sysView.previousFocus;
     sysView = null;
+    lastSysClick = null;
     sysDrag = null;
     systemViewEl.hidden = true;
     systemEmptyEl.hidden = true;
@@ -3721,6 +4114,200 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
     };
   }
 
+  function drawStarFocusScene(now) {
+    const host = EXO_HOSTS[sysView.star];
+    if (!host) return;
+    const basis = sysBasis();
+    const viewRadius = Math.max(1, sysView.starViewRadius);
+    const scale = (Math.min(sysW, sysH) / (2 * viewRadius)) * 0.82 * sysView.cam.zoom;
+    const project = (p) => {
+      const u = p[0] * basis.right[0] + p[1] * basis.right[1] + p[2] * basis.right[2];
+      const v = p[0] * basis.up[0] + p[1] * basis.up[1] + p[2] * basis.up[2];
+      return { x: sysW / 2 + u * scale, y: sysH / 2 - v * scale };
+    };
+    const origin = project([0, 0, 0]);
+    sysView.hitHost = { x: origin.x, y: origin.y };
+    const isEarth = Math.abs(sysView.cam.az - SYSTEM_EARTH.az) < 0.003 && Math.abs(sysView.cam.el - SYSTEM_EARTH.el) < 0.003;
+    systemModeEl.textContent = isEarth ? "View from Earth" : "3D orbit";
+    systemAnglesEl.textContent = isEarth ? "N up · E left" : `Az ${(((sysView.cam.az / DEG) % 360 + 360) % 360).toFixed(0)}° · El ${(sysView.cam.el / DEG).toFixed(0)}°`;
+
+    // Sky-plane AU rings.
+    const step = viewRadius > 70 ? 25 : viewRadius > 30 ? 10 : viewRadius > 10 ? 5 : viewRadius > 4 ? 1 : 0.5;
+    sctx.save();
+    sctx.lineWidth = 1;
+    sctx.font = '9.5px "Cascadia Mono", Consolas, monospace';
+    sctx.textBaseline = "middle";
+    for (let r = step; r <= viewRadius * 1.15; r += step) {
+      sctx.beginPath();
+      for (let k = 0; k <= 96; k += 1) {
+        const a = (k / 96) * TAU;
+        const p = project([r * Math.cos(a), r * Math.sin(a), 0]);
+        if (k === 0) sctx.moveTo(p.x, p.y);
+        else sctx.lineTo(p.x, p.y);
+      }
+      sctx.strokeStyle = "rgba(104, 143, 235, 0.14)";
+      sctx.stroke();
+      const lp = project([r, 0, 0]);
+      sctx.fillStyle = "rgba(150, 174, 228, 0.52)";
+      sctx.textAlign = "left";
+      sctx.fillText(`${r} AU`, lp.x + 6, lp.y + 1);
+    }
+
+    // N / E / Earth-direction axes.
+    const axes = [
+      { v: [1, 0, 0], label: "N", color: "#a1bcff" },
+      { v: [0, 1, 0], label: "E", color: "#7de3c5" },
+      { v: [0, 0, 1], label: "To Earth", color: "#ffcf7d" },
+    ];
+    sctx.setLineDash([]);
+    for (const axis of axes) {
+      const tip = project(axis.v.map((c) => c * viewRadius * 0.94));
+      if (Math.hypot(tip.x - origin.x, tip.y - origin.y) < 8) continue;
+      sctx.strokeStyle = hexToRgba(axis.color, 0.4);
+      sctx.beginPath();
+      sctx.moveTo(origin.x, origin.y);
+      sctx.lineTo(tip.x, tip.y);
+      sctx.stroke();
+      sctx.fillStyle = hexToRgba(axis.color, 0.86);
+      sctx.font = '9.5px "Cascadia Mono", Consolas, monospace';
+      sctx.textAlign = "center";
+      sctx.fillText(axis.label, tip.x, tip.y - 10);
+    }
+    sctx.restore();
+
+    // Volumetric debris tori: stacked translucent rings filling each torus.
+    const elapsed = Math.max(0, now - sysView.transitionStart);
+    if (host.belts.length) {
+      sctx.save();
+      sctx.globalCompositeOperation = "lighter";
+      sctx.lineCap = "round";
+      host.belts.forEach((belt, bi) => {
+        const t = clamp((elapsed - bi * 180) / 1200, 0, 1);
+        const smooth = t * t * (3 - 2 * t);
+        const breathe = 0.92 + 0.08 * Math.sin(now * 0.00055 + bi * 1.7);
+        const alpha = 0.1 * belt.density * smooth * breathe;
+        if (alpha <= 0) return;
+        const rings = sysView.dustRings[bi] || [];
+        const baseWidth = belt.radius > 50 ? 2.6 : belt.radius > 10 ? 2.0 : 1.4;
+        sctx.beginPath();
+        for (const ring of rings) {
+          for (let k = 0; k < ring.length; k += 1) {
+            const p = project(ring[k]);
+            if (k === 0) sctx.moveTo(p.x, p.y);
+            else sctx.lineTo(p.x, p.y);
+          }
+          sctx.closePath();
+        }
+        sctx.strokeStyle = hexToRgba(belt.color, alpha * 0.4);
+        sctx.lineWidth = baseWidth * 2.4;
+        sctx.stroke();
+        sctx.strokeStyle = hexToRgba(belt.color, alpha);
+        sctx.lineWidth = baseWidth;
+        sctx.stroke();
+      });
+      sctx.restore();
+    }
+
+    // Planet orbits. Confirmed = opaque; candidate = semi-transparent.
+    host.planets.forEach((planet, index) => {
+      const geo = sysView.planetGeometry[index];
+      const active = sysView.activePlanet === planet.id;
+      sctx.beginPath();
+      for (let k = 0; k < geo.points.length; k += 1) {
+        const p = project(geo.points[k]);
+        if (k === 0) sctx.moveTo(p.x, p.y);
+        else sctx.lineTo(p.x, p.y);
+      }
+      sctx.closePath();
+      sctx.strokeStyle = hexToRgba(planet.color, planet.confirmed ? 1 : 0.42);
+      sctx.lineWidth = active ? 2.2 : 1.45;
+      sctx.stroke();
+    });
+
+    const obj = objectByName(host.star);
+    const starColor = obj ? obj.colour : "#fdf2c6";
+    const hostGlow = sctx.createRadialGradient(origin.x, origin.y, 0, origin.x, origin.y, 42);
+    hostGlow.addColorStop(0, hexToRgba(starColor, 0.35));
+    hostGlow.addColorStop(1, hexToRgba(starColor, 0));
+    sctx.fillStyle = hostGlow;
+    sctx.beginPath();
+    sctx.arc(origin.x, origin.y, 42, 0, TAU);
+    sctx.fill();
+    const hostCore = sctx.createRadialGradient(origin.x - 1.8, origin.y - 2, 0.5, origin.x, origin.y, 6.5);
+    hostCore.addColorStop(0, "#ffffff");
+    hostCore.addColorStop(0.25, starColor);
+    hostCore.addColorStop(1, starColor);
+    sctx.fillStyle = hostCore;
+    sctx.beginPath();
+    sctx.arc(origin.x, origin.y, 6.2, 0, TAU);
+    sctx.fill();
+
+    sctx.font = '600 11px "Segoe UI", system-ui, sans-serif';
+    sctx.textAlign = "center";
+    sctx.textBaseline = "middle";
+    sctx.fillStyle = "#f4f8ff";
+    sctx.fillText(host.label, origin.x, origin.y + 23);
+
+    sysView.hitPlanets = [];
+    host.planets.forEach((planet, index) => {
+      const geo = sysView.planetGeometry[index];
+      const p = project(geo.current);
+      const active = sysView.activePlanet === planet.id;
+      const alpha = planet.confirmed ? 1 : 0.72;
+      const glow = sctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 28);
+      glow.addColorStop(0, hexToRgba(planet.color, 0.34 * alpha));
+      glow.addColorStop(1, hexToRgba(planet.color, 0));
+      sctx.fillStyle = glow;
+      sctx.beginPath();
+      sctx.arc(p.x, p.y, 28, 0, TAU);
+      sctx.fill();
+      const core = sctx.createRadialGradient(p.x - 1.2, p.y - 1.4, 0.3, p.x, p.y, 5.2);
+      core.addColorStop(0, "#ffffff");
+      core.addColorStop(0.25, hexToRgba(planet.color, alpha));
+      core.addColorStop(1, hexToRgba(planet.color, alpha));
+      sctx.fillStyle = core;
+      sctx.beginPath();
+      sctx.arc(p.x, p.y, 4.8, 0, TAU);
+      sctx.fill();
+      if (active) {
+        sctx.beginPath();
+        sctx.arc(p.x, p.y, 9.5, 0, TAU);
+        sctx.strokeStyle = hexToRgba(planet.color, 0.95);
+        sctx.lineWidth = 1.2;
+        sctx.stroke();
+      }
+      const nearHost = Math.hypot(p.x - origin.x, p.y - origin.y) < 36;
+      sctx.font = '600 11px "Segoe UI", system-ui, sans-serif';
+      sctx.fillStyle = planet.confirmed ? "#f4f8ff" : "rgba(238, 243, 255, 0.78)";
+      sctx.textAlign = nearHost ? "left" : "center";
+      sctx.fillText(planet.name, nearHost ? p.x + 14 : p.x, nearHost ? p.y - 7 : p.y - 15);
+      sctx.textAlign = "center";
+      sysView.hitPlanets.push({ id: planet.id, x: p.x, y: p.y });
+    });
+
+    // AU scale bar.
+    const barOptions = [0.5, 1, 2, 5, 10, 20, 50, 100];
+    const barAU = barOptions.find((v) => v * scale >= 55) || barOptions[barOptions.length - 1];
+    const barPx = barAU * scale;
+    const bx = sysW - 24;
+    const by = sysH - 28;
+    sctx.strokeStyle = "rgba(220, 231, 255, 0.55)";
+    sctx.lineWidth = 1;
+    sctx.beginPath();
+    sctx.moveTo(bx - barPx, by);
+    sctx.lineTo(bx, by);
+    sctx.moveTo(bx - barPx, by - 4);
+    sctx.lineTo(bx - barPx, by + 4);
+    sctx.moveTo(bx, by - 4);
+    sctx.lineTo(bx, by + 4);
+    sctx.stroke();
+    sctx.fillStyle = "rgba(201, 216, 244, 0.68)";
+    sctx.font = '9.5px "Cascadia Mono", Consolas, monospace';
+    sctx.textAlign = "right";
+    sctx.textBaseline = "bottom";
+    sctx.fillText(`${barAU} AU`, bx, by - 8);
+  }
+
   function drawSystemOrbit(now) {
     if (!sysView || !sysW || !sysH) return;
     sctx.setTransform(sysDpr, 0, 0, sysDpr, 0, 0);
@@ -3741,6 +4328,14 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
       sctx.fill();
     }
     sctx.restore();
+
+    sysView.hitPlanets = [];
+    sysView.hitStars = [];
+    sysView.hitHost = null;
+    if (sysView.view === "star") {
+      drawStarFocusScene(now);
+      return;
+    }
 
     const g = sysView.geometry;
     if (!g) {
@@ -3827,6 +4422,10 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
 
     const pa = project(g.currentA);
     const pb = project(g.currentB);
+    sysView.hitStars = [
+      { name: sysView.orbit.primaryName, x: pa.x, y: pa.y },
+      { name: sysView.orbit.secondaryName, x: pb.x, y: pb.y },
+    ];
     // Current separation line.
     sctx.setLineDash([4, 4]);
     sctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
@@ -3907,15 +4506,60 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
     sysView.cam.zoom = clamp(sysView.cam.zoom * factor, 0.55, 8);
   }
 
+  let lastSysClick = null;
+
+  function hitSystemStar(x, y) {
+    let best = null;
+    let bestDist = 20;
+    for (const star of sysView.hitStars || []) {
+      const d = Math.hypot(x - star.x, y - star.y);
+      if (d < bestDist) {
+        best = star;
+        bestDist = d;
+      }
+    }
+    return best;
+  }
+
+  function hitSystemPlanet(x, y) {
+    let best = null;
+    let bestDist = 18;
+    for (const planet of sysView.hitPlanets || []) {
+      const d = Math.hypot(x - planet.x, y - planet.y);
+      if (d < bestDist) {
+        best = planet;
+        bestDist = d;
+      }
+    }
+    return best;
+  }
+
   function bindSystemInput() {
     systemBackEl.addEventListener("click", closeSystemView);
     systemEarthViewEl.addEventListener("click", resetSystemEarthView);
     sysZoomInEl.addEventListener("click", () => zoomSystem(1.28));
     sysZoomOutEl.addEventListener("click", () => zoomSystem(1 / 1.28));
+    systemPanelEl.addEventListener("click", (e) => {
+      const planet = e.target.closest("[data-planet]");
+      if (planet) {
+        selectPlanet(planet.dataset.planet);
+        return;
+      }
+      const star = e.target.closest("[data-star]");
+      if (star) {
+        enterStarFocus(star.dataset.star);
+        return;
+      }
+      const view = e.target.closest("[data-view]");
+      if (view) {
+        if (view.dataset.view === "system") returnToSystem();
+        else if (view.dataset.view === "star") clearPlanet();
+      }
+    });
 
     systemCanvas.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 || !sysView) return;
-      sysDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+      sysDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false };
       systemCanvas.setPointerCapture?.(e.pointerId);
       e.preventDefault();
     });
@@ -3925,18 +4569,47 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
       const dy = e.clientY - sysDrag.y;
       sysDrag.x = e.clientX;
       sysDrag.y = e.clientY;
-      sysDrag.moved = true;
+      if (!sysDrag.moved && Math.hypot(e.clientX - sysDrag.startX, e.clientY - sysDrag.startY) > 3) {
+        sysDrag.moved = true;
+      }
       sysView.cam.az -= dx * 0.006;
       sysView.cam.el = clamp(sysView.cam.el + dy * 0.006, -Math.PI / 2, Math.PI / 2);
       e.preventDefault();
     });
     const end = (e) => {
       if (!sysDrag || e.pointerId !== sysDrag.id) return;
+      const wasClick = !sysDrag.moved && e.button === 0 && e.type === "pointerup";
       sysDrag = null;
       try {
         systemCanvas.releasePointerCapture?.(e.pointerId);
       } catch (_) {
         // ignore an already released pointer
+      }
+      if (wasClick && sysView) {
+        const rect = systemCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (sysView.view === "system") {
+          const star = hitSystemStar(x, y);
+          if (star && EXO_HOSTS[star.name]) {
+            const now = performance.now();
+            if (lastSysClick && lastSysClick.name === star.name && now - lastSysClick.time < 500) {
+              lastSysClick = null;
+              enterStarFocus(star.name);
+            } else {
+              lastSysClick = { name: star.name, time: now };
+            }
+          } else {
+            lastSysClick = null;
+          }
+        } else if (sysView.view === "star") {
+          const planet = hitSystemPlanet(x, y);
+          if (planet) {
+            selectPlanet(planet.id);
+          } else if (sysView.activePlanet && sysView.hitHost && Math.hypot(x - sysView.hitHost.x, y - sysView.hitHost.y) < 22) {
+            clearPlanet();
+          }
+        }
       }
     };
     systemCanvas.addEventListener("pointerup", end);
