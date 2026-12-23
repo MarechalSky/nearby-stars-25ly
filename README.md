@@ -17,6 +17,7 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 |---|---|
 | `index.html` | The interactive viewer — open this first |
 | `preview.png` | A 1440 × 900 preview of the default view |
+| `preview-system.png` | Preview of the Alpha Centauri AB system view |
 | `icon.svg`, `site.webmanifest` | Site icon and installable-web-app metadata |
 | `data/nearby_objects_25ly.csv` | The complete object list with distances, RA/Dec, X/Y/Z and source fields |
 | `data/nearby_objects_25ly.json` | The same catalog plus metadata, ready for other tools |
@@ -25,13 +26,13 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 
 ## What is included
 
-**212 objects in 155 systems**, counted on 2026-12-15:
+**212 objects in 156 systems**, rebuilt on 2026-12-23:
 
 - **156 stars** (including red, orange, yellow, white and blue-white main-sequence stars, subgiants and giants)
 - **46 brown dwarfs** (L, T and Y dwarfs, including low-mass objects whose listed mass is below the hydrogen-burning limit)
 - **9 white dwarfs**
 - **1 Sun** at the origin of the coordinate frame
-- **41 multiple systems** among the 155
+- **41 multiple systems** among the 156. Proxima Centauri is its own system; **Alpha Centauri AB** contains only Rigil Kentaurus (A) and Toliman (B).
 
 The nearest object is **Proxima Centauri** at 4.2465 ly. The farthest object just inside the limit is **WISE J2354+0240** at 24.9700 ly. The median distance is 18.91 ly.
 
@@ -79,11 +80,16 @@ The viewer is an orthographic renderer. Its default camera is at azimuth **45.0�
 - **Filter:** object-type chips and the maximum-distance slider
 - **Multiple systems:** one marker is drawn per system; a thin outer ring marks a multiple system. Click the marker, then pick another component under **In this system**.
 - **Centre in view:** moves the camera target to the selected object; **Sun** returns it to the origin
+- **Show System:** appears for every multiple-star system. It opens a full-screen 3D orbit view; **Back to map** (or Esc) restores the previous map state exactly. The full real-element orbit is compiled for **Alpha Centauri AB**; other multiples show their component list until orbit data is added.
 - **Aa:** toggles the ambient label layer (the selected and hovered labels remain)
 - **Save PNG:** downloads whatever the canvas currently shows
 - **Keyboard:** `/` focuses the search box; `R` resets the view
 
 The left list shows every object sorted by distance. The right panel opens on Proxima Centauri and includes an **Overview** with counts and a distance histogram.
+
+### System view
+
+For **Alpha Centauri AB**, the system view uses the Akeson et al. (2021) orbital elements (semi-major axis 23.299 AU, eccentricity 0.51947, inclination 79.243°, node 205.073°, argument of periastron 231.519°, periastron epoch 1955.564, period 79.762 yr). Both barycentric orbits and the current stellar positions are drawn in AU. The default camera is on the Earth side of the sky plane, with north up and east left; drag to tilt/rotate and scroll to zoom.
 
 ## Catalog columns
 
@@ -114,7 +120,7 @@ The JSON also includes `system_id`, `system_members`, `system_distance_ly` and `
 
 ## Data sources and checks
 
-Primary sources, retrieved **2026-12-15**:
+Primary sources, retrieved **2026-12-23**:
 
 1. [Wikipedia — List of nearest stars](https://en.wikipedia.org/wiki/List_of_nearest_stars) — 132 non-solar components within 20 ly.
 2. [Wikipedia — List of star systems within 20–25 light-years](https://en.wikipedia.org/wiki/List_of_star_systems_within_20%E2%80%9325_light-years) — 79 components in the 20–25 ly shell. This fetch also included the Y-dwarf **CWISE J1055+5443** at 22.5 ly, which was not in the earlier working extraction.
