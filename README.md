@@ -20,12 +20,13 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 | `preview-system.png` | Preview of the Alpha Centauri AB system view |
 | `preview-candidate.png` | Preview of the Rigil Kentaurus b candidate-host view |
 | `preview-exoplanet.png` | Preview of the AEgir + Epsilon Eridani dust-belt view |
+| `dust-volume.js` | Reusable UMD diffuse debris-belt renderer (also inlined into `index.html`) |
 | `icon.svg`, `site.webmanifest` | Site icon and installable-web-app metadata |
 | `data/nearby_objects_25ly.csv` | The complete object list with distances, RA/Dec, X/Y/Z and source fields |
 | `data/nearby_objects_25ly.json` | The same catalog plus metadata, ready for other tools |
 | `data/star_systems_25ly.csv` | One row per system, with member counts and members |
 | `data/exoplanets_25ly.csv` | Experimental exoplanet entries (AEgir and the Candidate 1 planet) |
-| `data/epsilon_eridani_dust_belts.csv` | Radial geometry and sources for the three Epsilon Eridani dust tori |
+| `data/epsilon_eridani_dust_belts.csv` | Radial geometry, orientation and sources for the three Epsilon Eridani dust belts |
 | `README.md` | This document |
 
 ## What is included
@@ -104,7 +105,16 @@ The experimental exoplanet layer currently covers **Epsilon Eridani** and **Alph
 - **AEgir (Epsilon Eridani b)** — confirmed; a = 3.53 AU, e = 0.06, i = 40°, Ω = 186°, ω = 268°, T₀ = 58017 MJD (2017.7205), P = 7.33 yr, M = 1.00 M_J (Thompson et al. 2025, arXiv:2502.20561). Its orbit is drawn opaque.
 - **Rigil Kentaurus b / Candidate 1 (Alpha Centauri Ab)** — unconfirmed; a = 1.64 AU, e = 0.33, i = 41°, P = 2.022 yr from Beichman et al. 2025 (arXiv:2508.03814). The published paper does not give a unique node/ω/T₀; the values shown (Ω = 54.74°, ω = 212.41°, T₀ = 2017.494) are one representative fit to its two published imaging epochs (C1 in 2019 and S1 in 2024). Its orbit is drawn semi-transparent.
 
-Epsilon Eridani’s debris belts are rendered as folded, volumetric tori at 3 AU, 20 AU and 69.6 AU. The outer belt uses the ALMA geometry (radius 69.6 ± 0.3 AU, width 10.5 ± 0.5 AU, i = 33.7° ± 0.5°, Ω = −1.1° ± 1.0°; Booth et al. 2017; Pearce et al. 2023); the inner/middle radii are from Spitzer work (Backman et al. 2009; Su et al. 2017), with illustrative widths and all belts assumed coplanar. Their opacity fades in with a staggered transition when the exoplanet view opens, and they remain highly translucent.
+Epsilon Eridani’s debris belts are rendered as diffuse volumetric particle clouds at 3 AU, 20 AU and 69.6 AU. The outer belt uses the ALMA/Spitzer geometry (radius 69.6 ± 0.3 AU, width 10.5 ± 0.5 AU, inclination 33.7° ± 0.5°; Booth et al. 2017; Pearce et al. 2023). The inner/middle radii are from Backman et al. (2009) and Su et al. (2017), with illustrative widths. To keep the disks aligned with AEgir, their node and argument are set to AEgir’s Ω = 186° and ω = 268°, while the disk inclination remains 33.7° (ALMA’s unoriented ring measurement is Ω = −1.1°). The particle renderer uses fixed-pixel soft sprites: tight, readable belts when zoomed out and loose, borderless haze when zoomed in. It fades in over 1.8 s and fades out over 0.62 s when leaving the exoplanet view.
+
+The reusable renderer is `dust-volume.js` (also inlined into `index.html`). It exports a `DustVolume` class in the browser and via CommonJS:
+
+```js
+const dust = new DustVolume(belts, { seed: 20261224 });
+dust.fadeIn(performance.now(), 1800);
+dust.draw(ctx, (x, y, z) => ({ x: px, y: py }), { now, zoom, width, height });
+dust.fadeOut(performance.now(), 650);
+```
 
 ## Catalog columns
 
