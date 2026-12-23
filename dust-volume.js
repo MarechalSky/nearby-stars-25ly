@@ -2,8 +2,10 @@
  * DustVolume — reusable diffuse volumetric debris-belt renderer.
  *
  * UMD module.  Browser: window.DustVolume.  Node/CommonJS: require("./dust-volume").
- * The renderer precomputes a seeded 3D particle cloud for every belt and draws
- * additive soft sprites through any user-supplied orthographic projection.
+ * The renderer precomputes a seeded 3D particle cloud for every belt, accumulates
+ * additive soft sprites in a half-resolution layer, and composites that layer
+ * through a zoom-soft blur. This gives a continuous, low-opacity glow rather
+ * than distinct grains, while keeping the full-resolution frame cheap.
  *
  *   const dust = new DustVolume(belts, { seed: 7 });
  *   dust.fadeIn(performance.now(), 1800);
@@ -11,7 +13,8 @@
  *   dust.fadeOut(performance.now(), 650);
  *
  * Belt fields: radius, halfWidth, halfHeight, inclination, node, [argument],
- * color, [density], [particles], [spriteSize].
+ * color, [density], [particles], [spriteSize]; or a uniform annulus supplied
+ * with innerRadius and outerRadius.
  */
 (function (root, factory) {
   const api = factory();
@@ -90,8 +93,11 @@
   class DustVolume {
     constructor(belts, options = {}) {
       this.seed = options.seed || 20261224;
+      this.layerScale = options.layerScale || 0.5;
       this.population = (belts || []).map((belt, index) => this._makePopulation(belt, index));
       this.fade = { from: 0, to: 0, start: 0, duration: 0 };
+      this._layer = null;
+      this._layerCtx = null;
     }
 
     _makePopulation(belt, index) {
@@ -102,11 +108,16 @@
       const particles = new Array(count);
       for (let i = 0; i < count; i += 1) {
         const phi = rand() * TAU;
-        const dr = gaussian(rand) * radialSigma;
         const h = gaussian(rand) * verticalSigma;
-        // A small sparse halo population gives soft, dust-like edges.
-        const halo = rand() < 0.14 ? 1.7 : 1;
-        const r = Math.max(0, belt.radius + dr * halo);
+        let r;
+        let halo = 1;
+        if (belt.innerRadius != null && belt.outerRadius != null) {
+          r = belt.innerRadius + (belt.outerRadius - belt.innerRadius) * Math.sqrt(rand());
+        } else {
+          // A small sparse halo population gives soft, dust-like edges.
+          halo = rand() < 0.14 ? 1.7 : 1;
+          r = Math.max(0, belt.radius + gaussian(rand) * radialSigma * halo);
+        }
         particles[i] = toSky(belt, r * Math.cos(phi), r * Math.sin(phi), h * halo);
       }
       return { belt, particles, sprite: makeSprite(belt.color), index };
@@ -130,27 +141,58 @@
       return this;
     }
 
+    _ensureLayer(width, height) {
+      const lw = Math.max(1, Math.round(width * this.layerScale));
+      const lh = Math.max(1, Math.round(height * this.layerScale));
+      if (!this._layer) {
+        this._layer = document.createElement("canvas");
+        this._layerCtx = this._layer.getContext("2d");
+      }
+      if (this._layer.width !== lw || this._layer.height !== lh) {
+        this._layer.width = lw;
+        this._layer.height = lh;
+      }
+      return this._layer;
+    }
+
     draw(ctx, project, { now, zoom = 1, width = 0, height = 0 }) {
       const fade = this.opacity(now);
       if (fade <= 0.001) return;
+      if (typeof document === "undefined") return;
       // Fixed-pixel sprites: dense/defined when zoomed out, sparse/diffuse in.
       const sizeScale = clamp(0.9 + 0.28 * Math.log2(Math.max(0.5, zoom)), 0.8, 1.7);
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      const layer = this._ensureLayer(width, height);
+      const lc = this._layerCtx;
+      const s = this.layerScale;
+      lc.setTransform(1, 0, 0, 1, 0, 0);
+      lc.globalAlpha = 1;
+      lc.globalCompositeOperation = "source-over";
+      lc.clearRect(0, 0, layer.width, layer.height);
+      lc.globalCompositeOperation = "lighter";
       for (const pop of this.population) {
         const belt = pop.belt;
         if (!pop.sprite || !pop.particles.length) continue;
-        ctx.globalAlpha = fade * (belt.density != null ? belt.density : 1) * 0.12;
-        const baseSize = belt.spriteSize || clamp(12 + belt.radius * 0.08, 11, 20);
+        lc.globalAlpha = fade * (belt.density != null ? belt.density : 1) * 0.065;
+        const baseRadius = belt.radius != null ? belt.radius : (belt.innerRadius + belt.outerRadius) / 2;
+        const baseSize = belt.spriteSize || clamp(12 + baseRadius * 0.08, 11, 20);
         const size = baseSize * sizeScale;
-        const half = size / 2;
+        const scaledSize = size * s;
+        const half = scaledSize / 2;
         for (let i = 0; i < pop.particles.length; i += 1) {
           const p = pop.particles[i];
           const q = project(p[0], p[1], p[2]);
-          if (q.x + half < 0 || q.x - half > width || q.y + half < 0 || q.y - half > height) continue;
-          ctx.drawImage(pop.sprite, q.x - half, q.y - half, size, size);
+          const x = q.x * s;
+          const y = q.y * s;
+          if (x + half < 0 || x - half > layer.width || y + half < 0 || y - half > layer.height) continue;
+          lc.drawImage(pop.sprite, x - half, y - half, scaledSize, scaledSize);
         }
       }
+      lc.globalAlpha = 1;
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const blur = clamp(4.2 * Math.pow(Math.max(0.5, zoom), 0.35), 3.5, 8);
+      if ("filter" in ctx) ctx.filter = `blur(${blur}px)`;
+      ctx.drawImage(layer, 0, 0, width, height);
       ctx.restore();
     }
   }

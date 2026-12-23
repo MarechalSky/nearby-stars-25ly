@@ -1,0 +1,2 @@
+belt,inner_radius_au,outer_radius_au,inclination_deg,node_deg,vertical_half_thickness_au,source,note
+Broad outer debris belt,6.2,55.0,35.0,105.0,2.0,"MacGregor et al. 2016, arXiv:1607.02513 (ALMA); Lawler et al. 2014, MNRAS 444, 2665 (Herschel)","ALMA fit gives inner edge 6.2 (+9.8/-4.6) AU and outer edge fixed near the 55 AU upper limit. Inclination 35 +/- 10 deg and major-axis PA 105 +/- 10 deg are from Herschel. Radial profile is broad and shallow; vertical half-thickness is illustrative."

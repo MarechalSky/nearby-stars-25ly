@@ -20,6 +20,8 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 | `preview-system.png` | Preview of the Alpha Centauri AB system view |
 | `preview-candidate.png` | Preview of the Rigil Kentaurus b candidate-host view |
 | `preview-exoplanet.png` | Preview of the AEgir + Epsilon Eridani dust-belt view |
+| `preview-tau-ceti.png` | Preview of Tau Ceti’s broad diffuse debris belt |
+| `preview-proxima-centauri.png` | Preview of the disputed 2017 Proxima Centauri belt model |
 | `dust-volume.js` | Reusable UMD diffuse debris-belt renderer (also inlined into `index.html`) |
 | `icon.svg`, `site.webmanifest` | Site icon and installable-web-app metadata |
 | `data/nearby_objects_25ly.csv` | The complete object list with distances, RA/Dec, X/Y/Z and source fields |
@@ -27,6 +29,8 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 | `data/star_systems_25ly.csv` | One row per system, with member counts and members |
 | `data/exoplanets_25ly.csv` | Experimental exoplanet entries (AEgir and the Candidate 1 planet) |
 | `data/epsilon_eridani_dust_belts.csv` | Radial geometry, orientation and sources for the three Epsilon Eridani dust belts |
+| `data/tau_ceti_dust_belt.csv` | Tau Ceti’s broad belt geometry and sources |
+| `data/proxima_centauri_dust_belts.csv` | The disputed 2017 Proxima Centauri belt model and later non-detection |
 | `README.md` | This document |
 
 ## What is included
@@ -86,7 +90,7 @@ The viewer is an orthographic renderer. Its default camera is at azimuth **45.0�
 - **Filter:** object-type chips and the maximum-distance slider
 - **Multiple systems:** one marker is drawn per system; a thin outer ring marks a multiple system. Click the marker, then pick another component under **In this system**.
 - **Centre in view:** moves the camera target to the selected object; **Sun** returns it to the origin
-- **Show System:** appears for every multiple-star system and for the single exoplanet host Epsilon Eridani. It opens a full-screen 3D orbit view; **Back to map** restores the previous map state exactly. Esc steps back from a planet to its host, then from the host to the binary system, then closes. The full real-element binary orbit is compiled for **Alpha Centauri AB**; other multiples show their component list until orbit data is added.
+- **Show System:** appears for all 41 multiple-star systems and for the single-star dust/exoplanet hosts **Epsilon Eridani, Tau Ceti and Proxima Centauri**. It opens the full-screen 3D system view; **Back to map** restores the previous map state exactly. Esc steps back from a planet to its host, then from the host to the binary system, then closes. The full real-element binary orbit is compiled for **Alpha Centauri AB**; other multiples currently show their component list until orbit data is added.
 - **Exoplanets:** for **Epsilon Eridani** (single star) press **Show System**; for **Alpha Centauri AB** press **Show System** and double-click **Rigil Kentaurus A** (or use the button in the right panel). Click a planet marker or its panel chip to replace the panel with the planet’s data; the back links/Esc step back to the star, then the system. The main map state is untouched throughout.
 - **Aa:** toggles the ambient label layer (the selected and hovered labels remain)
 - **Save PNG:** downloads whatever the canvas currently shows
@@ -107,7 +111,11 @@ The experimental exoplanet layer currently covers **Epsilon Eridani** and **Alph
 
 Epsilon Eridani’s debris belts are rendered as diffuse volumetric particle clouds at 3 AU, 20 AU and 69.6 AU. The outer belt uses the ALMA/Spitzer geometry (radius 69.6 ± 0.3 AU, width 10.5 ± 0.5 AU, inclination 33.7° ± 0.5°; Booth et al. 2017; Pearce et al. 2023). The inner/middle radii are from Backman et al. (2009) and Su et al. (2017), with illustrative widths. To keep the disks aligned with AEgir, their node and argument are set to AEgir’s Ω = 186° and ω = 268°, while the disk inclination remains 33.7° (ALMA’s unoriented ring measurement is Ω = −1.1°). The particle renderer uses fixed-pixel soft sprites: tight, readable belts when zoomed out and loose, borderless haze when zoomed in. It fades in over 1.8 s and fades out over 0.62 s when leaving the exoplanet view.
 
-The reusable renderer is `dust-volume.js` (also inlined into `index.html`). It exports a `DustVolume` class in the browser and via CommonJS:
+**Tau Ceti** — one broad outer debris belt. ALMA 1.3 mm fits give an inner edge of 6.2 (+9.8/−4.6) AU and an outer radius near 55 AU; Herschel gives inclination 35° ± 10° and major-axis PA 105° ± 10° (MacGregor et al. 2016, arXiv:1607.02513; Lawler et al. 2014, MNRAS 444, 2665). The displayed radial range 6.2–55 AU and the vertical thickness are illustrative of that broad, shallow belt. Open **Tau Ceti → Show System**.
+
+**Proxima Centauri — disputed.** Anglada et al. (2017, ApJ 850, L6; arXiv:1711.00578) reported ALMA dust at roughly 1–4 AU and a marginal possible belt near 30 AU with i ≈ 45° and major-axis PA ≈ 140°. However, Chittidi et al. (2026, ApJL 1009, L14) reanalysed deeper 2019–2023 ALMA data and found no clear circumstellar-dust signature around Proxima Centauri. The module therefore shows the 2017 model very faintly and labels the belts **disputed**; the inner-belt inclination is unmeasured and is adopted from the tentative outer belt for illustration. Open **Proxima Centauri → Show System**.
+
+The reusable renderer is `dust-volume.js` (also inlined into `index.html`). It exports a `DustVolume` class in the browser and via CommonJS. It accumulates seeded soft particles in a half-resolution offscreen layer, then composites with a zoom-dependent soft blur: the result is a continuous, faint smoke-like disk, with stronger grain/edges on close zoom. Belts can be Gaussian rings (`radius`, `halfWidth`, `halfHeight`) or a uniform broad annulus (`innerRadius`, `outerRadius`), and orientation accepts `inclination`, `node` and `argument`.
 
 ```js
 const dust = new DustVolume(belts, { seed: 20261224 });

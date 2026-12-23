@@ -1917,8 +1917,10 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
  * DustVolume — reusable diffuse volumetric debris-belt renderer.
  *
  * UMD module.  Browser: window.DustVolume.  Node/CommonJS: require("./dust-volume").
- * The renderer precomputes a seeded 3D particle cloud for every belt and draws
- * additive soft sprites through any user-supplied orthographic projection.
+ * The renderer precomputes a seeded 3D particle cloud for every belt, accumulates
+ * additive soft sprites in a half-resolution layer, and composites that layer
+ * through a zoom-soft blur. This gives a continuous, low-opacity glow rather
+ * than distinct grains, while keeping the full-resolution frame cheap.
  *
  *   const dust = new DustVolume(belts, { seed: 7 });
  *   dust.fadeIn(performance.now(), 1800);
@@ -1926,7 +1928,8 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
  *   dust.fadeOut(performance.now(), 650);
  *
  * Belt fields: radius, halfWidth, halfHeight, inclination, node, [argument],
- * color, [density], [particles], [spriteSize].
+ * color, [density], [particles], [spriteSize]; or a uniform annulus supplied
+ * with innerRadius and outerRadius.
  */
 (function (root, factory) {
   const api = factory();
@@ -2005,8 +2008,11 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
   class DustVolume {
     constructor(belts, options = {}) {
       this.seed = options.seed || 20261224;
+      this.layerScale = options.layerScale || 0.5;
       this.population = (belts || []).map((belt, index) => this._makePopulation(belt, index));
       this.fade = { from: 0, to: 0, start: 0, duration: 0 };
+      this._layer = null;
+      this._layerCtx = null;
     }
 
     _makePopulation(belt, index) {
@@ -2017,11 +2023,16 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
       const particles = new Array(count);
       for (let i = 0; i < count; i += 1) {
         const phi = rand() * TAU;
-        const dr = gaussian(rand) * radialSigma;
         const h = gaussian(rand) * verticalSigma;
-        // A small sparse halo population gives soft, dust-like edges.
-        const halo = rand() < 0.14 ? 1.7 : 1;
-        const r = Math.max(0, belt.radius + dr * halo);
+        let r;
+        let halo = 1;
+        if (belt.innerRadius != null && belt.outerRadius != null) {
+          r = belt.innerRadius + (belt.outerRadius - belt.innerRadius) * Math.sqrt(rand());
+        } else {
+          // A small sparse halo population gives soft, dust-like edges.
+          halo = rand() < 0.14 ? 1.7 : 1;
+          r = Math.max(0, belt.radius + gaussian(rand) * radialSigma * halo);
+        }
         particles[i] = toSky(belt, r * Math.cos(phi), r * Math.sin(phi), h * halo);
       }
       return { belt, particles, sprite: makeSprite(belt.color), index };
@@ -2045,27 +2056,58 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
       return this;
     }
 
+    _ensureLayer(width, height) {
+      const lw = Math.max(1, Math.round(width * this.layerScale));
+      const lh = Math.max(1, Math.round(height * this.layerScale));
+      if (!this._layer) {
+        this._layer = document.createElement("canvas");
+        this._layerCtx = this._layer.getContext("2d");
+      }
+      if (this._layer.width !== lw || this._layer.height !== lh) {
+        this._layer.width = lw;
+        this._layer.height = lh;
+      }
+      return this._layer;
+    }
+
     draw(ctx, project, { now, zoom = 1, width = 0, height = 0 }) {
       const fade = this.opacity(now);
       if (fade <= 0.001) return;
+      if (typeof document === "undefined") return;
       // Fixed-pixel sprites: dense/defined when zoomed out, sparse/diffuse in.
       const sizeScale = clamp(0.9 + 0.28 * Math.log2(Math.max(0.5, zoom)), 0.8, 1.7);
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      const layer = this._ensureLayer(width, height);
+      const lc = this._layerCtx;
+      const s = this.layerScale;
+      lc.setTransform(1, 0, 0, 1, 0, 0);
+      lc.globalAlpha = 1;
+      lc.globalCompositeOperation = "source-over";
+      lc.clearRect(0, 0, layer.width, layer.height);
+      lc.globalCompositeOperation = "lighter";
       for (const pop of this.population) {
         const belt = pop.belt;
         if (!pop.sprite || !pop.particles.length) continue;
-        ctx.globalAlpha = fade * (belt.density != null ? belt.density : 1) * 0.12;
-        const baseSize = belt.spriteSize || clamp(12 + belt.radius * 0.08, 11, 20);
+        lc.globalAlpha = fade * (belt.density != null ? belt.density : 1) * 0.065;
+        const baseRadius = belt.radius != null ? belt.radius : (belt.innerRadius + belt.outerRadius) / 2;
+        const baseSize = belt.spriteSize || clamp(12 + baseRadius * 0.08, 11, 20);
         const size = baseSize * sizeScale;
-        const half = size / 2;
+        const scaledSize = size * s;
+        const half = scaledSize / 2;
         for (let i = 0; i < pop.particles.length; i += 1) {
           const p = pop.particles[i];
           const q = project(p[0], p[1], p[2]);
-          if (q.x + half < 0 || q.x - half > width || q.y + half < 0 || q.y - half > height) continue;
-          ctx.drawImage(pop.sprite, q.x - half, q.y - half, size, size);
+          const x = q.x * s;
+          const y = q.y * s;
+          if (x + half < 0 || x - half > layer.width || y + half < 0 || y - half > layer.height) continue;
+          lc.drawImage(pop.sprite, x - half, y - half, scaledSize, scaledSize);
         }
       }
+      lc.globalAlpha = 1;
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const blur = clamp(4.2 * Math.pow(Math.max(0.5, zoom), 0.35), 3.5, 8);
+      if ("filter" in ctx) ctx.filter = `blur(${blur}px)`;
+      ctx.drawImage(layer, 0, 0, width, height);
       ctx.restore();
     }
   }
@@ -2123,7 +2165,7 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
     },
   };
 
-  // Experimental exoplanet systems.  Candidate 1's orientation is one
+  // Featured single-star systems (exoplanets and/or debris belts).  Candidate 1's orientation is one
   // representative fit to the two published imaging epochs using the paper's
   // mean a/e/i; the planet is unconfirmed, so its orbit is drawn translucent.
   const EXO_HOSTS = {
@@ -2194,6 +2236,8 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
           note: "ALMA mid-radius 69.6 AU, width 10.5 AU; parent main ring 35–90 AU",
         },
       ],
+      dustNote:
+        "All three belts use AEgir’s node/argument and the disk inclination 33.7°. Widths of the inner and intermediate belts are illustrative; the outer belt uses the ALMA ring geometry.",
     },
     "Rigil Kentaurus": {
       system: "Alpha Centauri AB",
@@ -2226,6 +2270,66 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
         },
       ],
       belts: [],
+    },
+    "Tau Ceti": {
+      system: "Tau Ceti",
+      star: "Tau Ceti",
+      label: "Tau Ceti",
+      direct: true,
+      planets: [],
+      belts: [
+        {
+          id: "broad",
+          name: "Broad outer debris belt",
+          radius: 30.6,
+          innerRadius: 6.2,
+          outerRadius: 55.0,
+          halfHeight: 2.0,
+          inclination: 35.0,
+          node: 105.0,
+          color: "#cbb293",
+          density: 1.8,
+          note: "ALMA 1.3 mm: broad belt with inner edge ≈6.2 AU (uncertain) and outer edge ≈55 AU; i ≈35°, major-axis PA ≈105° from Herschel.",
+        },
+      ],
+      dustNote:
+        'Broad, cold debris belt. The ALMA fit gives an inner edge of 6.2 AU (+9.8/−4.6) and fixes the outer edge near 55 AU; Herschel gives i = 35° ± 10° and major-axis PA = 105° ± 10° (Lawler et al. 2014; MacGregor et al. 2016, arXiv:1607.02513). Vertical thickness is illustrative.',
+    },
+    "Proxima Centauri": {
+      system: "Proxima Centauri",
+      star: "Proxima Centauri",
+      label: "Proxima Centauri",
+      direct: true,
+      planets: [],
+      dustStatus: "disputed",
+      belts: [
+        {
+          id: "inner-claimed",
+          name: "Claimed inner belt",
+          radius: 2.5,
+          halfWidth: 1.2,
+          halfHeight: 0.35,
+          inclination: 45.0,
+          node: 140.0,
+          color: "#b79a86",
+          density: 0.36,
+          note: "Claimed ALMA 2017 dust at ≈1–4 AU. Geometry was not measured; i≈45° is adopted from the tentative outer belt.",
+        },
+        {
+          id: "outer-claimed",
+          name: "Tentative outer belt",
+          radius: 30.0,
+          halfWidth: 4.0,
+          halfHeight: 1.2,
+          inclination: 45.0,
+          node: 140.0,
+          color: "#a98b77",
+          density: 0.32,
+          note: "Marginal ALMA 2017 feature at ≈30 AU, major-axis PA≈140°, i≈45°. Width is illustrative.",
+        },
+      ],
+      dustNote:
+        '<span class="planet-flag">not confirmed</span> Anglada et al. (2017) reported ALMA belts at ≈1–4 AU and a marginal belt near 30 AU (i≈45°, PA≈140°). Chittidi et al. (2026, ApJL 1009, L14) reanalysed deeper ALMA data and found no clear circumstellar-dust signature. Shown faintly as the disputed 2017 model; inner-belt orientation is illustrative.',
     },
   };
 
@@ -2874,7 +2978,7 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
           <span>${isSun ? "Centre on Sun" : "Centre in view"}</span>
         </button>
         ${isSun ? "" : `<button class="btn small" type="button" id="sunBtn" title="Return the camera target to the Sun">Sun</button>`}
-        ${o.system_members > 1 || EXO_HOSTS[o.system] ? `<button class="btn small" type="button" id="showSystemBtn" title="Open the 3D orbit view for this system">Show System</button>` : ""}
+        ${o.system_members > 1 || EXO_HOSTS[o.system] ? `<button class="btn small" type="button" id="showSystemBtn" title="Open the 3D system view for this system">Show System</button>` : ""}
       </div>
 
       <div class="section-label">Properties</div>
@@ -3980,23 +4084,28 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
     const obj = objectByName(host.star);
     const distance = obj ? obj.distance_ly : 0;
     const sysLine = host.system === host.star ? "Single-star system" : `${host.system} system`;
+    const hasPlanets = host.planets.length > 0;
+    const beltRange = (belt) =>
+      belt.innerRadius != null && belt.outerRadius != null
+        ? `${belt.innerRadius.toFixed(1)}–${belt.outerRadius.toFixed(0)} AU`
+        : `${belt.radius.toFixed(1)} AU`;
     const dust = host.belts.length
-      ? `<div class="section-label">Debris belts</div>
+      ? `<div class="section-label">Debris belts${host.dustStatus === "disputed" ? " · disputed" : ""}</div>
         ${host.belts
           .map(
             (belt) =>
-              `<div class="system-member"><i style="--dot:${belt.color}" aria-hidden="true"></i><span>${esc(belt.name)}<br><small>${esc(belt.note)}</small></span><small>${belt.radius.toFixed(1)} AU</small></div>`
+              `<div class="system-member"><i style="--dot:${belt.color}" aria-hidden="true"></i><span>${esc(belt.name)}<br><small>${esc(belt.note)}</small></span><small>${beltRange(belt)}</small></div>`
           )
           .join("")}
-        <div class="notes">All three belts are assumed coplanar with the main ring. The outer geometry uses the ALMA ring; inner and intermediate belt widths are poorly constrained and drawn illustratively.</div>`
+        <div class="notes">${host.dustNote || ""}</div>`
       : "";
     return `<div class="eyebrow">Host star</div>
       <h3>${esc(host.label)}</h3>
       <div class="system-sub">${esc(obj?.spectral_type || "")} · ${Number(distance).toFixed(4)} ly · ${esc(sysLine)}</div>
       ${host.system !== host.star ? `<button class="back-btn" type="button" data-view="system">← ${esc(host.system)} system</button>` : ""}
-      <div class="section-label">Exoplanets</div>
+      ${hasPlanets ? `<div class="section-label">Exoplanets</div>
       <div class="member-chips">${host.planets.map((p) => planetChipHTML(p)).join("")}</div>
-      <div class="system-sub">Click a planet on the 3D view or above to replace this panel with its data.</div>
+      <div class="system-sub">Click a planet on the 3D view or above to replace this panel with its data.</div>` : ""}
       ${dust}
       <div class="section-label">Host star</div>
       <div class="prop-list">
@@ -4005,7 +4114,7 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
         <div class="prop-row"><div class="prop-key">Mass</div><div class="prop-val">${obj?.mass_msun != null ? `${Number(obj.mass_msun).toFixed(3)} M☉` : "not listed"}</div></div>
         <div class="prop-row"><div class="prop-key">Constellation</div><div class="prop-val">${esc(obj?.constellation || "—")}</div></div>
       </div>
-      <div class="source-line">Exoplanet and debris-belt references are shown with each object.</div>`;
+      <div class="source-line">References are shown with each object.</div>`;
   }
 
   function planetPanelHTML(host, planet, geometry) {
@@ -4075,10 +4184,16 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
         systemEyebrowEl.textContent = `Exoplanet · ${planetStatusText(planet)} · ${host.label}`;
       } else {
         systemNameEl.textContent = host.label;
-        systemEyebrowEl.textContent = host.system === host.star ? "Exoplanet system" : `${host.system} · host star`;
+        systemEyebrowEl.textContent =
+          host.system === host.star
+            ? host.planets.length ? "Exoplanet system" : host.dustStatus === "disputed" ? "Debris-belt system · disputed" : "Debris-belt system"
+            : `${host.system} · host star`;
       }
       if (hint) {
-        hint.innerHTML = "Drag to orbit<span>·</span>Scroll to zoom<span>·</span>Click a planet for details";
+        hint.innerHTML =
+          host.planets.length > 0
+            ? "Drag to orbit<span>·</span>Scroll to zoom<span>·</span>Click a planet for details"
+            : "Drag to orbit<span>·</span>Scroll to zoom<span>·</span>Diffuse debris belts";
       }
       systemEmptyEl.hidden = true;
       systemEarthViewEl.disabled = false;
@@ -4109,7 +4224,10 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
     sysView.dust = host.belts.length ? new DustVolume(host.belts, { seed: 20261224 }) : null;
     if (sysView.dust) sysView.dust.fadeIn(performance.now(), 1800);
     const maxPlanet = Math.max(0, ...sysView.planetGeometry.map((g) => g.maxR));
-    const maxBelt = Math.max(0, ...host.belts.map((b) => b.radius + b.halfWidth * 2.2));
+    const maxBelt = Math.max(
+      0,
+      ...host.belts.map((b) => (b.outerRadius != null ? b.outerRadius : b.radius + b.halfWidth * 2.2))
+    );
     sysView.starViewRadius = Math.max(1, maxPlanet, maxBelt) * 1.16;
     updateSystemChrome();
     renderSystemPanel();
