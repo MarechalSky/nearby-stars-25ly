@@ -19,6 +19,8 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 | `preview.png` | A 1440 × 900 preview of the default view |
 | `preview-system.png` | Preview of the Alpha Centauri AB system view |
 | `preview-sirius.png` | Preview of the compiled Sirius A–B orbit |
+| `preview-hierarchy.png` | Preview of Gliese 229 with both its named barycenters |
+| `preview-orbit-zoom.png` | Preview of the label-free main-map orbital zoom (Sirius) |
 | `preview-candidate.png` | Preview of the Rigil Kentaurus b candidate-host view |
 | `preview-exoplanet.png` | Preview of the AEgir + Epsilon Eridani dust-belt view |
 | `preview-tau-ceti.png` | Preview of Tau Ceti’s broad diffuse debris belt |
@@ -30,6 +32,7 @@ Double-click **`index.html`**. It is fully self-contained: the catalog, CSS and 
 | `data/star_systems_25ly.csv` | One row per system, with member counts and members |
 | `data/binary_orbits_25ly.csv` | Compiled relative orbits: pair, a, e, i, Ω, ω, T₀, P and reference |
 | `data/binary_orbits_25ly.json` | Same orbit data in JSON form (also embedded in `index.html`) |
+| `data/hierarchical_orbits_25ly.json` | Multi-level barycenter trees for the hierarchical triple/quadruple systems |
 | `data/exoplanets_25ly.csv` | Experimental exoplanet entries (AEgir and the Candidate 1 planet) |
 | `data/epsilon_eridani_dust_belts.csv` | Radial geometry, orientation and sources for the three Epsilon Eridani dust belts |
 | `data/tau_ceti_dust_belt.csv` | Tau Ceti’s broad belt geometry and sources |
@@ -93,6 +96,7 @@ The viewer is an orthographic renderer. Its default camera is at azimuth **45.0�
 - **Filter:** object-type chips and the maximum-distance slider
 - **Multiple systems:** one marker is drawn per system; a thin outer ring marks a multiple system. Click the marker, then pick another component under **In this system**.
 - **Centre in view:** moves the camera target to the selected object; **Sun** returns it to the origin
+- **Orbit zoom (experimental):** for a multiple system with a published orbit, **Orbit zoom** in the detail panel flies the main map to stellar-orbit scale. You can also keep scrolling to zoom from 0.55× to 10,000,000×. Above the LOD threshold the system marker cross-fades into individual stars and their orbits; no map labels are drawn at that depth. Click **Show System** for the detailed, labelled view. Geometry is lazy, year-cached, screen-space culled and segment-strided, with the deep-zoom test holding 60 fps.
 - **Show System:** appears for all 41 multiple-star systems and for the single-star dust/exoplanet hosts **Epsilon Eridani, Tau Ceti and Proxima Centauri**. It opens the full-screen 3D system view; **Back to map** restores the previous map state exactly. Esc steps back from a planet to its host, then from the host to the binary system, then closes. Published 3D orbits are compiled for **37 of the 41** multiple systems; the four without a complete published orbit are Gliese 412, Gliese 752, 2MASS 0939-2448 and GJ 3991 (see below).
 - **Exoplanets:** for **Epsilon Eridani** (single star) press **Show System**; for **Alpha Centauri AB** press **Show System** and double-click **Rigil Kentaurus A** (or use the button in the right panel). Click a planet marker or its panel chip to replace the panel with the planet’s data; the back links/Esc step back to the star, then the system. The main map state is untouched throughout.
 - **Aa:** toggles the ambient label layer (the selected and hovered labels remain)
@@ -106,6 +110,10 @@ The left list shows every object sorted by distance. The right panel opens on Pr
 Every catalogued multiple system with a published set of Keplerian elements now opens the full 3D interface with its pair’s barycentric orbit and current positions in AU. Each right panel lists semi-major axis, eccentricity, inclination, longitude of the node, argument of periastron, periastron epoch, period, reference epoch, current separation, pair and source. The default camera is on the Earth side of the sky plane (north up, east left); drag to tilt/rotate and scroll to zoom.
 
 The primary source is the **Sixth Catalog of Orbits of Visual Binary Stars (ORB6, USNO)**, using the best valid published solution for each system and preserving its grade and reference code. Names, parallaxes and most masses come from our catalog. Where a system has more than two catalog components, the plotted pair is named at the top of the panel (for example Omicron2 Eridani B–C or Epsilon Indi Ba–Bb). Three recent non-ORB6 results were added manually: **HR 7703** (González-Payo et al. 2026, arXiv:2605.04094), **SCR 1845-6357** (Kervella et al. / Gaia DR4 2026, doi:10.1051/0004-6361/202662807; its T₀ is derived from the published J2006.3 relative position), and **Epsilon Indi Ba/Bb** (Chen et al. 2022, AJ 163, 288, doi:10.3847/1538-3881/ac66d2; its T₀ is derived from the published 2008.915 position). A few missing catalog masses are handled by an equal-mass barycentric split, stated in the panel. **Gliese 412**, **Gliese 752**, **2MASS 0939-2448** and **GJ 3991** currently lack a complete published six-element orbit in the compiled sources; they keep the component-only view rather than showing invented elements.
+
+#### Hierarchical barycenters
+
+The system engine also supports mass-weighted barycenter trees: each barycenter is the center of two children, and any barycenter that is a child moves around its parent orbit. Orbit curves for the inner pair are drawn around that moving barycenter. The compiled two-level hierarchies are **Gliese 229** (`A-B Barycenter`, `Ba-Bb Barycenter`), **LTT 1445** (`A-BC Barycenter`, `B-C Barycenter`), **GJ 1245** (`AC-B Barycenter`, `A-C Barycenter`), **Gliese 570** (`A-BC Barycenter`, `B-C Barycenter`) and **V1054 Ophiuchi** (`A-B Barycenter`, `Ba-Bb Barycenter`). Their star masses, relative-orbit elements, T₀ derivations and caveats (for example V1054’s unpublished Ba-Bb node) are recorded in `data/hierarchical_orbits_25ly.json` and in each panel. The other triple/quadruple systems have only one published relative orbit in the compiled sources, so they still plot that pair’s single pair barycenter (the missing outer/inner orbits are not invented).
 
 ### Exoplanets and dust belts (experimental)
 

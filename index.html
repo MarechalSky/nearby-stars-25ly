@@ -1729,6 +1729,35 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.hierarchy-node {
+  margin: 0 0 12px;
+  padding: 0 0 0 11px;
+  border-left: 1px solid rgba(139, 174, 255, 0.26);
+}
+
+.hierarchy-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #eef4ff;
+}
+
+.hierarchy-title i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dot, #b8c9ea);
+  box-shadow: 0 0 8px var(--dot, #b8c9ea);
+}
+
+.hierarchy-title small {
+  margin-left: auto;
+  color: #9eb4df;
+  font: 500 10px "Cascadia Mono", Consolas, monospace;
+}
 
   </style>
 </head>
@@ -1914,6 +1943,7 @@ const DATA = {"meta":{"title":"The 25-Light-Year Neighborhood","subtitle":"A cat
   </script>
   <script>
 window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secondaryName":"Toliman","mPrimary":1.0788,"mSecondary":0.9092,"aArcsec":17.493,"parallaxMas":750.81,"e":0.51947,"i":79.243,"omega":231.519,"node":205.073,"T0":1955.564,"period":79.762,"referenceEpoch":2019.5,"reference":"Akeson et al. 2021, arXiv:2104.10086, Table 8","referenceUrl":"https://arxiv.org/abs/2104.10086","catalog":"other","grade":"2","pairCode":"RHD 1AB"},"Luhman 16":{"primaryName":"Luhman 16 A","secondaryName":"Luhman 16 B","mPrimary":0.032,"mSecondary":0.027,"aArcsec":1.764,"parallaxMas":500.993,"e":0.344,"i":79.92,"omega":136.67,"node":130.02,"T0":2018.06,"period":26.55,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Bdi2024","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"LUH  16"},"Sirius":{"primaryName":"Sirius A","secondaryName":"Sirius B","mPrimary":2.063,"mSecondary":1.018,"aArcsec":7.4957,"parallaxMas":374.4896,"e":0.59142,"i":136.336,"omega":149.161,"node":45.4,"T0":1994.5715,"period":50.1284,"referenceEpoch":2016.0,"reference":"ORB6 (USNO) · BdH2017","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"2","pairCode":"AGC   1AB"},"Gliese 65":{"primaryName":"Gliese 65 A","secondaryName":"Gliese 65 B","mPrimary":0.102,"mSecondary":0.1,"aArcsec":2.022,"parallaxMas":371.92,"e":0.6143,"i":128.78,"omega":284.27,"node":146.22,"T0":2024.855,"period":26.351,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Msn2023","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"2","pairCode":"LDS 838"},"EZ Aquarii":{"primaryName":"EZ Aquarii A","secondaryName":"EZ Aquarii B","mPrimary":0.11,"mSecondary":0.11,"aArcsec":0.3473,"parallaxMas":293.6,"e":0.439,"i":112.6,"omega":158.7,"node":341.2,"T0":2000.7277207392192,"period":2.2521560574948665,"referenceEpoch":1999.0,"reference":"ORB6 (USNO) · Sgr2000","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"2","pairCode":"BLA  10AB"},"61 Cygni":{"primaryName":"61 Cygni A","secondaryName":"61 Cygni B","mPrimary":0.7,"mSecondary":0.63,"aArcsec":24.36,"parallaxMas":286.0054,"e":0.457,"i":53.29,"omega":149.32,"node":174.88,"T0":1700.37,"period":664.37,"referenceEpoch":2006.0,"reference":"ORB6 (USNO) · PkO2017b","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"STF2758AB"},"Procyon":{"primaryName":"Procyon A","secondaryName":"Procyon B","mPrimary":1.499,"mSecondary":0.602,"aArcsec":4.3075,"parallaxMas":284.56,"e":0.39785,"i":31.408,"omega":89.23,"node":100.683,"T0":1968.076,"period":40.84,"referenceEpoch":2014.0,"reference":"ORB6 (USNO) · BdH2015","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"3","pairCode":"SHB   1AB"},"Struve 2398":{"primaryName":"Struve 2398 A","secondaryName":"Struve 2398 B","mPrimary":0.334,"mSecondary":0.248,"aArcsec":13.88,"parallaxMas":283.8401,"e":0.53,"i":66.0,"omega":234.6,"node":136.9,"T0":1775.0,"period":408.0,"referenceEpoch":1987.0,"reference":"ORB6 (USNO) · Hei1987b","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"STF2398AB"},"Groombridge 34":{"primaryName":"Groombridge 34 A","secondaryName":"Groombridge 34 B","mPrimary":0.38,"mSecondary":0.15,"aArcsec":41.15,"parallaxMas":280.7068,"e":0.0,"i":61.4,"omega":0.0,"node":45.3,"T0":1745.0,"period":2600.0,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Lip1972","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"5","pairCode":"GRB  34AB"},"Kruger 60":{"primaryName":"Kruger 60 A","secondaryName":"Kruger 60 B","mPrimary":0.271,"mSecondary":0.176,"aArcsec":2.40113,"parallaxMas":249.5,"e":0.40847,"i":165.701,"omega":207.481,"node":150.665,"T0":1970.2342,"period":44.5814,"referenceEpoch":2013.0,"reference":"ORB6 (USNO) · Izm2019","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"1","pairCode":"KR   60AB"},"Ross 614":{"primaryName":"Ross 614 A","secondaryName":"Ross 614 B","mPrimary":0.223,"mSecondary":0.111,"aArcsec":1.08604,"parallaxMas":244.07,"e":0.38229,"i":52.91,"omega":220.942,"node":30.385,"T0":2015.8740314852846,"period":16.5777,"referenceEpoch":2016.0,"reference":"ORB6 (USNO) · MnA2019","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"2","pairCode":"B  2601AB"},"Wolf 424":{"primaryName":"Wolf 424 A","secondaryName":"Wolf 424 B","mPrimary":0.143,"mSecondary":0.131,"aArcsec":0.91,"parallaxMas":223.4775,"e":0.301,"i":102.8,"omega":347.7,"node":143.2,"T0":2008.12,"period":15.811,"referenceEpoch":2022.0,"reference":"ORB6 (USNO) · Lin2022b","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"2","pairCode":"REU   1"},"GJ 1245":{"primaryName":"GJ 1245 A","secondaryName":"GJ 1245 B","mPrimary":0.11,"mSecondary":0.1,"aArcsec":9.9006,"parallaxMas":214.5745,"e":0.7044,"i":106.9223,"omega":263.7625,"node":118.2099,"T0":1924.4523,"period":223.1339,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Kpp2020f","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"5","pairCode":"GIC 159AB"},"Omicron2 Eridani":{"primaryName":"Omicron2 Eridani B","secondaryName":"Omicron2 Eridani C","mPrimary":0.573,"mSecondary":0.2036,"aArcsec":6.88788,"parallaxMas":199.6911,"e":0.4141,"i":107.98,"omega":321.2,"node":151.58,"T0":1848.78888,"period":233.2,"referenceEpoch":2019.0,"reference":"ORB6 (USNO) · WSI2021","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"3","pairCode":"STF 518BC"},"70 Ophiuchi":{"primaryName":"70 Ophiuchi A","secondaryName":"70 Ophiuchi B","mPrimary":0.9,"mSecondary":0.7,"aArcsec":4.55038,"parallaxMas":195.2166,"e":0.49803,"i":120.892,"omega":193.376,"node":121.692,"T0":1895.8216,"period":88.3983,"referenceEpoch":2015.0,"reference":"ORB6 (USNO) · Izm2019","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"1","pairCode":"STF2272AB"},"EI Cancri":{"primaryName":"EI Cancri A","secondaryName":"EI Cancri B","mPrimary":0.12,"mSecondary":0.1,"aArcsec":3.1449,"parallaxMas":194.1443,"e":0.4888,"i":38.9225,"omega":351.5415,"node":139.9971,"T0":2002.2858,"period":123.6412,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Kpp2020f","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"LDS3836"},"Stein 2051":{"primaryName":"Stein 2051 A","secondaryName":"Stein 2051 B","mPrimary":0.257,"mSecondary":0.605,"aArcsec":32.2191,"parallaxMas":181.273,"e":0.7054,"i":105.2509,"omega":333.2549,"node":10.3888,"T0":1798.9864,"period":1799.89,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Kpp2020f","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"5","pairCode":"STI2051AB"},"Gliese 229":{"primaryName":"Gliese 229 A","secondaryName":"Gliese 229 Ba","mPrimary":0.579,"mSecondary":0.069,"aArcsec":5.78,"parallaxMas":173.574,"e":0.851,"i":7.7,"omega":-9.0,"node":-29.0,"T0":2042.072553045859,"period":18.915811088295687,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Bdt2021b","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"5","pairCode":"NAJ   1","note":"ORB6 NAJ 1 describes the A–B companion; the B component is itself the close Ba/Bb pair. Its combined mass is used for the barycentric split."},"Gliese 570":{"primaryName":"Gliese 570 A","secondaryName":"Gliese 570 B","mPrimary":0.802,"mSecondary":0.55,"aArcsec":86.7648,"parallaxMas":169.8843,"e":0.6598,"i":80.9435,"omega":185.0814,"node":134.1985,"T0":2152.7634,"period":6488.5537,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Kpp2020f","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"5","pairCode":"H N  28AB"},"Eta Cassiopeiae":{"primaryName":"Achird","secondaryName":"Eta Cassiopeiae B","mPrimary":0.972,"mSecondary":0.57,"aArcsec":12.04,"parallaxMas":168.7186,"e":0.497,"i":35.6,"omega":269.8,"node":278.0,"T0":1889.93,"period":479.27,"referenceEpoch":2014.0,"reference":"ORB6 (USNO) · Sca2015c","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"3","pairCode":"STF  60AB"},"36 Ophiuchi":{"primaryName":"Guniibuu","secondaryName":"36 Ophiuchi B","mPrimary":0.85,"mSecondary":0.85,"aArcsec":13.0,"parallaxMas":167.9617,"e":0.916,"i":99.794,"omega":89.8,"node":94.155,"T0":1677.86,"period":470.9,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Irw1996","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"SHJ 243AB"},"GJ 1005":{"primaryName":"GJ 1005 A","secondaryName":"GJ 1005 B","mPrimary":0.179,"mSecondary":0.112,"aArcsec":0.31285,"parallaxMas":166.6,"e":0.36136,"i":143.93,"omega":345.26,"node":61.23,"T0":2018.1462012320326,"period":4.55726,"referenceEpoch":2016.0,"reference":"ORB6 (USNO) · MnA2019","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"1","pairCode":"HEI 299"},"Gliese 268":{"primaryName":"Gliese 268 A","secondaryName":"Gliese 268 B","mPrimary":0.226,"mSecondary":0.192,"aArcsec":0.0111,"parallaxMas":165.2147,"e":0.3203,"i":100.39,"omega":211.98,"node":89.98,"T0":1997.122478576317,"period":0.02854680355920602,"referenceEpoch":2006.0,"reference":"ORB6 (USNO) · Sgr2012","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"8","pairCode":"GJ  268"},"EQ Pegasi":{"primaryName":"EQ Pegasi A","secondaryName":"EQ Pegasi B","mPrimary":null,"mSecondary":null,"aArcsec":5.05797,"parallaxMas":159.6634,"e":0.108047,"i":130.065,"omega":307.1416,"node":255.0919,"T0":1864.0556878850098,"period":10.033210130047912,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · CSl2022","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"WIR   1AB","massAssumed":true},"ADS 7251":{"primaryName":"ADS 7251 A","secondaryName":"ADS 7251 B","mPrimary":null,"mSecondary":null,"aArcsec":25.77,"parallaxMas":157.8879,"e":0.241,"i":38.3,"omega":32.1,"node":48.7,"T0":1937.2,"period":1986.3,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · PkO2020","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"STF1321AB","massAssumed":true},"Furuhjelm 46":{"primaryName":"Furuhjelm 46 A","secondaryName":"Furuhjelm 46 B","mPrimary":null,"mSecondary":null,"aArcsec":0.77612,"parallaxMas":156.66,"e":0.75167,"i":146.96,"omega":98.31,"node":159.18,"T0":2016.933607118412,"period":12.9551,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · MnA2019","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"1","pairCode":"KUI  79AB","massAssumed":true},"V1054 Ophiuchi":{"primaryName":"Gliese 644 A","secondaryName":"Gliese 644 Ba","mPrimary":null,"mSecondary":null,"aArcsec":0.22949,"parallaxMas":153.8754,"e":0.04225,"i":161.3,"omega":128.7,"node":164.7,"T0":1991.6311,"period":1.71741,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Msn2023","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"1","pairCode":"KUI  75AB","massAssumed":true},"Xi Boötis":{"primaryName":"Xi Boötis A","secondaryName":"Xi Boötis B","mPrimary":null,"mSecondary":null,"aArcsec":4.92219,"parallaxMas":148.1793,"e":0.51168,"i":140.2816,"omega":23.8399,"node":167.9575,"T0":1909.376504,"period":151.870304,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Kpp2020f","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"2","pairCode":"STF1888AB","massAssumed":true},"GJ 3522":{"primaryName":"GJ 3522 A","secondaryName":"GJ 3522 B","mPrimary":null,"mSecondary":null,"aArcsec":0.3925,"parallaxMas":147.66,"e":0.7723,"i":123.1,"omega":19.9,"node":279.89,"T0":2006.434,"period":5.534,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Msn2023","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"2","pairCode":"DEL   2","massAssumed":true},"Gliese 829":{"primaryName":"Gliese 829 A","secondaryName":"Gliese 829 B","mPrimary":null,"mSecondary":null,"aArcsec":0.0339,"parallaxMas":147.4958,"e":0.374,"i":133.3,"omega":300.0,"node":222.2,"T0":2021.2412,"period":0.146,"referenceEpoch":2022.0,"reference":"ORB6 (USNO) · Tok2024b","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"TSN 198","massAssumed":true},"Scholz's Star":{"primaryName":"Scholz's Star A","secondaryName":"Scholz's Star B","mPrimary":null,"mSecondary":null,"aArcsec":0.3211,"parallaxMas":147.1,"e":0.248445,"i":106.5003,"omega":182.7214,"node":59.415,"T0":2015.718841,"period":8.263735,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Kpp2020f","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"4","pairCode":"BUG  17","massAssumed":true},"LTT 1445":{"primaryName":"LTT 1445 B","secondaryName":"LTT 1445 C","mPrimary":null,"mSecondary":null,"aArcsec":1.495,"parallaxMas":145.6922,"e":0.0,"i":89.8,"omega":0.0,"node":137.5,"T0":1999.71,"period":53.56,"referenceEpoch":2020.0,"reference":"ORB6 (USNO) · Tok2021f","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"3","pairCode":"RST2292BC","massAssumed":true},"Gliese 105":{"primaryName":"Gliese 105 A","secondaryName":"Gliese 105 B","mPrimary":null,"mSecondary":null,"aArcsec":2.38,"parallaxMas":138.4371,"e":0.647,"i":46.0,"omega":315.3,"node":126.7,"T0":2018.2778918548938,"period":76.0,"referenceEpoch":2020.0,"reference":"ORB6 (USNO) · Ddr2025","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"5","pairCode":"GKI   1AB","massAssumed":true},"Gliese 667":{"primaryName":"Gliese 667 A","secondaryName":"Gliese 667 B","mPrimary":null,"mSecondary":null,"aArcsec":1.826,"parallaxMas":138.0663,"e":0.57374,"i":127.662,"omega":68.451,"node":133.574,"T0":1933.752,"period":42.152,"referenceEpoch":2000.0,"reference":"ORB6 (USNO) · Msn2023","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","catalog":"ORB6","grade":"1","pairCode":"MLO   4AB","massAssumed":true},"HR 7703":{"primaryName":"HR 7703 A","secondaryName":"HR 7703 B","mPrimary":0.75,"mSecondary":0.207,"aArcsec":11.6,"parallaxMas":166.3272,"e":0.75,"i":86.79,"omega":66.2,"node":294.4,"T0":2213.0,"period":591.0,"referenceEpoch":2026.0,"reference":"González-Payo et al. 2026, arXiv:2605.04094","referenceUrl":"https://arxiv.org/abs/2605.04094","catalog":"other","grade":"","pairCode":"HR 7703 AB","note":"P = 591 (+118/−84) yr; a = 11.6″ (+1.6/−1.3); e = 0.75 ± 0.10; i = 86.79 (+0.60/−0.86)°; Ω = 294.4 (+1.8/−2.6)°; T = 2213 (+111/−63); ω = 66.2 (+13.0/−6.7)°."},"SCR 1845-6357":{"primaryName":"SCR 1845-6357 A","secondaryName":"SCR 1845-6357 B","mPrimary":0.0797,"mSecondary":0.03,"aArcsec":2.83,"parallaxMas":249.6651,"e":0.78,"i":79.6,"omega":284.5,"node":140.6,"T0":1999.56,"period":36.4,"referenceEpoch":2026.0,"reference":"Gaia Collaboration / Kervella et al. 2026, A&A, doi:10.1051/0004-6361/202662807","referenceUrl":"https://doi.org/10.1051/0004-6361/202662807","catalog":"other","grade":"","pairCode":"SCR 1845-6357 AB","note":"T₀ is derived from the J2006.3 relative position (1.064″, PA 177.2°) using the published elements (P = 36.4 ± 2.9 yr; a = 2.83 ± 0.62″; e = 0.78 ± 0.11; i = 79.6 ± 2.9°; Ω = 140.6 ± 1.6°; ω = 284.5 ± 5.7°)."},"Epsilon Indi":{"primaryName":"Epsilon Indi Ba","secondaryName":"Epsilon Indi Bb","mPrimary":0.065,"mSecondary":0.05,"aArcsec":0.66158,"parallaxMas":274.8431,"e":0.54042,"i":77.082,"omega":328.27,"omegaShift":180.0,"node":147.959,"T0":1999.136,"period":11.0197,"referenceEpoch":2022.0,"reference":"Chen et al. 2022, AJ 163, 288, doi:10.3847/1538-3881/ac66d2","referenceUrl":"https://doi.org/10.3847/1538-3881/ac66d2","catalog":"other","grade":"","pairCode":"Epsilon Indi Ba,Bb","note":"Ba–Bb relative orbit. Published ω = 328.27°; our viewer applies a +180° convention shift for this row so the plotted secondary matches the published relative astrometry. T₀ was derived from the 2008.915 position (0.39126″, PA 160.569°)."}};
+window.HIERARCHY_DATA = {"Gliese 229":{"root":"A-B","stars":{"A":{"catalog":"Gliese 229 A","mass":0.579},"Ba":{"catalog":"Gliese 229 Ba","mass":0.036},"Bb":{"catalog":"Gliese 229 Bb","mass":0.033}},"barycenters":[{"id":"Ba-Bb","name":"Ba-Bb Barycenter","children":["Ba","Bb"],"orbit":{"aAU":0.0424,"e":0.2306,"i":31.4,"node":210.4,"omega":3.2,"T0":2024.1845,"period":0.03321834496919918,"reference":"Thompson et al. 2025; Xuan et al. 2024 (Gliese 229 Ba-Bb)","referenceUrl":"https://en.wikipedia.org/wiki/Gliese_229","note":"P = 12.1343 d; a = 0.0424 AU; the GRAVITY astrometric orbit."}},{"id":"A-B","name":"A-B Barycenter","children":["A","Ba-Bb"],"orbit":{"aAU":42.9,"e":0.736,"i":47.7,"node":168.3,"omega":358.285,"T0":2042.0726,"period":349.0,"reference":"Thompson et al. 2025; Brandt et al. 2021 (Gliese 229 A-B)","referenceUrl":"https://en.wikipedia.org/wiki/Gliese_229","note":"P = 349 (+37/-29) yr; a = 42.9 (+3.0/-2.4) AU; the secondary node is the Ba-Bb barycenter."}}]},"LTT 1445":{"root":"A-BC","stars":{"A":{"catalog":"LTT 1445 A","mass":0.286},"B":{"catalog":"LTT 1445 B","mass":0.215},"C":{"catalog":"LTT 1445 C","mass":0.161}},"barycenters":[{"id":"B-C","name":"B-C Barycenter","children":["B","C"],"orbit":{"aAU":7.955,"e":0.5,"i":89.64,"node":137.63,"omega":209.0,"T0":2019.2,"period":36.2,"reference":"Winters et al. (LTT 1445 B-C)","referenceUrl":"https://en.wikipedia.org/wiki/LTT_1445","note":"P = 36.2 ± 5.3 yr; a = 1.159 ± 0.076 arcsec."}},{"id":"A-BC","name":"A-BC Barycenter","children":["A","B-C"],"orbit":{"aAU":32.191,"e":0.561,"i":87.27,"node":135.358,"omega":350.0,"T0":2116.5,"period":216.0,"reference":"González-Payo et al. 2026, arXiv:2605.04094 (LTT 1445 A-BC)","referenceUrl":"https://arxiv.org/abs/2605.04094","note":"P = 216 (+14/-11) yr; a = 4.69 (+0.23/-0.19) arcsec; the secondary node is the B-C barycenter."}}]},"GJ 1245":{"root":"AC-B","stars":{"A":{"catalog":"GJ 1245 A","mass":0.1129},"B":{"catalog":"GJ 1245 B","mass":0.1185},"C":{"catalog":"GJ 1245 C","mass":0.0809}},"barycenters":[{"id":"A-C","name":"A-C Barycenter","children":["A","C"],"orbit":{"aAU":3.873,"e":0.3509,"i":135.49,"node":260.496,"omega":38.9,"T0":1999.824,"period":17.052,"reference":"Kervella et al. / Gaia DR4 2026 (GJ 1245 A-C)","referenceUrl":"https://en.wikipedia.org/wiki/GJ_1245","note":"P = 17.052 ± 0.037 yr; a = 0.83094 ± 0.00041 arcsec."}},{"id":"AC-B","name":"AC-B Barycenter","children":["A-C","B"],"orbit":{"aAU":36.77,"e":0.0,"i":121.2,"node":98.9,"omega":0.0,"T0":1971.0,"period":342.0,"reference":"González-Payo et al. 2026, arXiv:2605.04094 (GJ 1245 AC-B)","referenceUrl":"https://arxiv.org/abs/2605.04094","note":"P = 342 (+61/-41) yr; a = 7.89 (+3.28/-0.15) arcsec; the primary node is the A-C barycenter."}}]},"Gliese 570":{"root":"A-BC","stars":{"A":{"catalog":"Gliese 570 A","mass":0.679},"B":{"catalog":"Gliese 570 B","mass":0.562},"C":{"catalog":"Gliese 570 C","mass":0.377}},"barycenters":[{"id":"B-C","name":"B-C Barycenter","children":["B","C"],"orbit":{"aAU":0.8717,"e":0.758,"i":106.1,"node":16.9,"omega":308.3,"T0":1996.513,"period":0.84564,"reference":"Merle et al. 2023 (Gliese 570 B-C)","referenceUrl":"https://en.wikipedia.org/wiki/Gliese_570","note":"P = 308.86 d; a = 0.1481 arcsec; orbit grade/new RV+astrometry solution."}},{"id":"A-BC","name":"A-BC Barycenter","children":["A","B-C"],"orbit":{"aAU":510.729,"e":0.6598,"i":80.9435,"node":134.1985,"omega":185.0814,"T0":2152.7634,"period":6488.5537,"reference":"ORB6 (USNO) · Kpp2020f (Gliese 570 A-BC; grade 5)","referenceUrl":"https://crf.usno.navy.mil/wds-orb6","note":"a = 86.7648 arcsec; the secondary node is the B-C barycenter. Gliese 570 D is outside this three-star hierarchy because no relative orbit is published."}}]},"V1054 Ophiuchi":{"root":"A-B","stars":{"A":{"catalog":"Gliese 644 A","mass":0.4155},"Ba":{"catalog":"Gliese 644 Ba","mass":0.3466},"Bb":{"catalog":"Gliese 644 Bb","mass":0.3143}},"barycenters":[{"id":"Ba-Bb","name":"Ba-Bb Barycenter","children":["Ba","Bb"],"orbit":{"aAU":0.045,"e":0.0209,"i":164.18,"node":164.7,"omega":150.0,"T0":1998.2888,"period":0.00811977,"reference":"Ségransan et al. 2000 / Mason 2023 (V1054 Ophiuchi Ba-Bb)","referenceUrl":"https://en.wikipedia.org/wiki/V1054_Ophiuchi","note":"P = 2.965509 d; a = 0.04432 AU from the source masses; node is not published and is adopted from the outer orbit (near-coplanar solution)."}},{"id":"A-B","name":"A-B Barycenter","children":["A","Ba-Bb"],"orbit":{"aAU":1.491,"e":0.04225,"i":161.3,"node":164.7,"omega":128.7,"T0":1991.6311,"period":1.71741,"reference":"Mason 2023 / Ségransan et al. 2000 (V1054 Ophiuchi A-B)","referenceUrl":"https://en.wikipedia.org/wiki/V1054_Ophiuchi","note":"P = 1.71741 yr; a = 0.22949 arcsec; the secondary node is the Ba-Bb barycenter."}}]}};
   </script>
   <script>
 /*
@@ -2149,6 +2179,7 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
   // Orbits are compiled from ORB6 and a few recent papers into orbit_data.json
   // and injected as window.ORBIT_DATA by build_viewer.py.
   const ORBIT_DATA = window.ORBIT_DATA || {};
+  const HIERARCHY_DATA = window.HIERARCHY_DATA || {};
 
   // Featured single-star systems (exoplanets and/or debris belts).  Candidate 1's orientation is one
   // representative fit to the two published imaging epochs using the paper's
@@ -2320,6 +2351,7 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
 
   const TAU = Math.PI * 2;
   const DEG = Math.PI / 180;
+  const MAIN_MAX_ZOOM = 10000000;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const ISO = Object.freeze({
     az: Math.PI / 4,
@@ -2600,7 +2632,7 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
 
   function zoomAt(clientX, clientY, factor) {
     const oldZoom = state.camera.zoom;
-    const newZoom = clamp(oldZoom * factor, 0.55, 8);
+    const newZoom = clamp(oldZoom * factor, 0.55, MAIN_MAX_ZOOM);
     if (Math.abs(newZoom - oldZoom) < 1e-5) return;
     state.anim = null;
     const rect = canvas.getBoundingClientRect();
@@ -2621,7 +2653,7 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
   }
 
   function zoomAtCentre(factor) {
-    const z = clamp(state.camera.zoom * factor, 0.55, 8);
+    const z = clamp(state.camera.zoom * factor, 0.55, MAIN_MAX_ZOOM);
     animateTo(
       {
         az: state.camera.az,
@@ -2826,6 +2858,7 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
         <li><em>X</em> points to RA 0h, <em>Y</em> to RA 6h, and <em>Z</em> to the north celestial pole. The Sun sits at the origin.</li>
         <li>One marker is drawn per system. A thin outer ring means the system has multiple catalogued components; click a marker, then choose a component in the panel.</li>
         <li>For a multiple system, use <em>Show System</em> to open the AU-scale interface. Published 3D orbits are compiled for 37 multiple systems; exiting returns you to the exact map state.</li>
+        <li>Orbital zoom LOD (experimental): select a multiple system and click <em>Orbit zoom</em>, or keep scrolling towards its star. At sufficient zoom the marker cross-fades into unlabelled stellar orbits; <em>Show System</em> remains the labelled, detailed view.</li>
         <li>Experimental exoplanets: open Epsilon Eridani with <em>Show System</em>; for Alpha Centauri AB, double-click Rigil Kentaurus A. Click a planet for its data. AEgir’s translucent debris tori fade in around Epsilon Eridani.</li>
         <li>Drag to orbit, scroll to zoom, shift-drag (or right-drag) to pan. <em>Reset view</em> returns to the true isometric axis, where X, Y and Z are equally foreshortened.</li>
         <li>Exoplanets are not separate points at this scale; they share their host star’s position. Notes in each record mention confirmed or candidate planets.</li>
@@ -2963,6 +2996,7 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
           <span>${isSun ? "Centre on Sun" : "Centre in view"}</span>
         </button>
         ${isSun ? "" : `<button class="btn small" type="button" id="sunBtn" title="Return the camera target to the Sun">Sun</button>`}
+        ${ORBIT_DATA[o.system] ? `<button class="btn small" type="button" id="orbitZoomBtn" title="Zoom the map to this system's stellar orbit scale">Orbit zoom</button>` : ""}
         ${o.system_members > 1 || EXO_HOSTS[o.system] ? `<button class="btn small" type="button" id="showSystemBtn" title="Open the 3D system view for this system">Show System</button>` : ""}
       </div>
 
@@ -3541,6 +3575,167 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
     viewAnglesEl.textContent = `Az ${degrees.toFixed(1)}° · El ${(state.camera.el / DEG).toFixed(1)}°`;
   }
 
+  // --------------------------------------------------- orbital zoom (main map)
+  // A depth-LOD layer: geometry is built lazily and only while an orbit is
+  // large enough on screen. The system marker cross-fades into its orbit(s).
+  const AU_TO_LY = 1 / 63241.077;
+  let orbitLodCache = { year: -1, models: new Map() };
+  let orbitLodModelId = 0;
+
+  function orbitLodModel(system, year) {
+    if (orbitLodCache.year < 0 || Math.abs(orbitLodCache.year - year) > 0.0005) {
+      orbitLodCache = { year, models: new Map() };
+    }
+    const key = `${system}|${orbitLodCache.year.toFixed(4)}`;
+    if (orbitLodCache.models.has(key)) return orbitLodCache.models.get(key);
+    let model = null;
+    if (HIERARCHY_DATA[system]) {
+      const scene = hierarchyScene(system, year);
+      if (scene) model = { kind: "hierarchy", scene, maxR: scene.maxR };
+    } else if (ORBIT_DATA[system]) {
+      const g = systemGeometry(ORBIT_DATA[system], year);
+      model = { kind: "binary", g, maxR: g.maxR };
+    }
+    orbitLodCache.models.set(key, model);
+    return model;
+  }
+
+  function skyBasis(obj) {
+    const a = obj.ra_deg * DEG;
+    const d = obj.dec_deg * DEG;
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    const cd = Math.cos(d);
+    const sd = Math.sin(d);
+    return {
+      north: [-sd * ca, -sd * sa, cd],
+      east: [-sa, ca, 0],
+      toward: [-cd * ca, -cd * sa, -sd],
+    };
+  }
+
+  function skyPointToWorld(lead, p) {
+    const b = skyBasis(lead);
+    return [
+      lead.x_ly + (b.north[0] * p[0] + b.east[0] * p[1] + b.toward[0] * p[2]) * AU_TO_LY,
+      lead.y_ly + (b.north[1] * p[0] + b.east[1] * p[1] + b.toward[1] * p[2]) * AU_TO_LY,
+      lead.z_ly + (b.north[2] * p[0] + b.east[2] * p[1] + b.toward[2] * p[2]) * AU_TO_LY,
+    ];
+  }
+
+  function prepareOrbitLod(markers, proj, year) {
+    const lod = { count: 0 };
+    for (const m of markers) {
+      delete m.orbitLod;
+      if (state.camera.zoom < 30) continue;
+      const simple = ORBIT_DATA[m.system];
+      if (simple && !HIERARCHY_DATA[m.system]) {
+        const aAU = simple.aArcsec / (simple.parallaxMas / 1000);
+        if (aAU * (1 + simple.e) * AU_TO_LY * proj.scale < 8) continue;
+      }
+      const model = orbitLodModel(m.system, year);
+      if (!model) continue;
+      const px = model.maxR * AU_TO_LY * proj.scale;
+      if (px < 8) continue;
+      const t = clamp((px - 8) / 18, 0, 1);
+      const alpha = t * t * (3 - 2 * t);
+      if (alpha <= 0.001) continue;
+      // Cull orbits whose expanded bounding circle misses the viewport.
+      if (m.p.x + px < -30 || m.p.x - px > W + 30 || m.p.y + px < -30 || m.p.y - px > H + 30) continue;
+      m.orbitLod = { model, alpha, px };
+      lod.count += 1;
+    }
+    return lod;
+  }
+
+  function drawOrbitLodStar(proj, world, color, alpha) {
+    const p = proj.project(world);
+    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 22);
+    glow.addColorStop(0, hexToRgba(color, 0.28 * alpha));
+    glow.addColorStop(1, hexToRgba(color, 0));
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 22, 0, TAU);
+    ctx.fill();
+    const core = ctx.createRadialGradient(p.x - 1.2, p.y - 1.4, 0.3, p.x, p.y, 4.4);
+    core.addColorStop(0, "#ffffff");
+    core.addColorStop(0.24, hexToRgba(color, 0.98));
+    core.addColorStop(1, hexToRgba(color, 0));
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4.4, 0, TAU);
+    ctx.fill();
+  }
+
+  function drawOrbitLodPath(proj, lead, points, color, alpha, step) {
+    ctx.beginPath();
+    for (let k = 0; k < points.length; k += step) {
+      const p = proj.project(skyPointToWorld(lead, points[k]));
+      if (k === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = hexToRgba(color, alpha);
+    ctx.lineWidth = 1.15;
+    ctx.stroke();
+  }
+
+  function drawOrbitLod(markers, proj, year, now) {
+    ctx.save();
+    for (const m of markers) {
+      const lod = m.orbitLod;
+      if (!lod) continue;
+      const lead = m.lead;
+      const alpha = lod.alpha;
+      if (lod.model.kind === "binary") {
+        const g = lod.model.g;
+        const orbit = ORBIT_DATA[m.system];
+        const a = objectByName(orbit.primaryName);
+        const b = objectByName(orbit.secondaryName);
+        const ca = a?.colour || "#fdf2c6";
+        const cb = b?.colour || "#fad9a8";
+        const step = lod.px > 70 ? 2 : lod.px > 30 ? 3 : 4;
+        drawOrbitLodPath(proj, lead, g.pointsA, ca, 0.58 * alpha, step);
+        drawOrbitLodPath(proj, lead, g.pointsB, cb, 0.58 * alpha, step);
+        drawOrbitLodStar(proj, skyPointToWorld(lead, g.currentA), ca, alpha);
+        drawOrbitLodStar(proj, skyPointToWorld(lead, g.currentB), cb, alpha);
+      } else {
+        const scene = lod.model.scene;
+        const step = lod.px > 70 ? 2 : 3;
+        for (const node of scene.barycenters) {
+          const curves = hierarchyLocalCurves(scene, node);
+          for (let j = 0; j < 2; j += 1) {
+            const child = scene.infos.get(node.children[j]);
+            const pts = curves[j];
+            ctx.beginPath();
+            for (let k = 0; k < pts.length; k += step) {
+              const rel = [node.position[0] + pts[k][0], node.position[1] + pts[k][1], node.position[2] + pts[k][2]];
+              const p = proj.project(skyPointToWorld(lead, rel));
+              if (k === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = hexToRgba(child.kind === "star" ? child.color : "#8fa7d8", (child.kind === "star" ? 0.52 : 0.30) * alpha);
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+        for (const leaf of scene.infos.values()) {
+          if (leaf.kind !== "star") continue;
+          drawOrbitLodStar(proj, skyPointToWorld(lead, leaf.position), leaf.color, alpha);
+        }
+        for (const node of scene.barycenters) {
+          const p = proj.project(skyPointToWorld(lead, node.position));
+          ctx.fillStyle = hexToRgba("#c4d5f5", 0.62 * alpha);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8, 0, TAU);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
   function draw(now) {
     if (!W || !H) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -3559,21 +3754,24 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
     const proj = makeProjector();
     const origin = proj.project([0, 0, 0]);
 
-    // soft heliocentric glow
-    const halo = ctx.createRadialGradient(origin.x, origin.y, 0, origin.x, origin.y, 25 * proj.scale * 1.18);
-    halo.addColorStop(0, "rgba(70, 128, 255, 0.10)");
-    halo.addColorStop(0.5, "rgba(65, 113, 230, 0.035)");
-    halo.addColorStop(1, "rgba(60, 100, 220, 0)");
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(origin.x, origin.y, 25 * proj.scale * 1.18, 0, TAU);
-    ctx.fill();
+    const highZoom = state.camera.zoom > 40;
+    if (!highZoom) {
+      // soft heliocentric glow
+      const halo = ctx.createRadialGradient(origin.x, origin.y, 0, origin.x, origin.y, 25 * proj.scale * 1.18);
+      halo.addColorStop(0, "rgba(70, 128, 255, 0.10)");
+      halo.addColorStop(0.5, "rgba(65, 113, 230, 0.035)");
+      halo.addColorStop(1, "rgba(60, 100, 220, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(origin.x, origin.y, 25 * proj.scale * 1.18, 0, TAU);
+      ctx.fill();
 
-    drawGrid(proj, origin);
-    drawAxes(proj, origin);
+      drawGrid(proj, origin);
+      drawAxes(proj, origin);
+    }
 
     const selected = BY_ID.get(state.selectedId) || null;
-    if (selected) drawSelectionLines(proj, selected);
+    if (selected && !highZoom) drawSelectionLines(proj, selected);
 
     const visible = visibleObjects();
     const groups = buildGroups(visible);
@@ -3593,13 +3791,22 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
     });
     lastMarkers = markers;
 
-    for (const m of markers) drawMarker(m, m === selectedGroup);
+    const orbitLod = prepareOrbitLod(markers, proj, decimalYear(new Date()));
     for (const m of markers) {
-      if (m === hoverGroup && m !== selectedGroup) drawHoverRing(m);
+      const fade = 1 - (m.orbitLod?.alpha || 0);
+      if (fade <= 0.001) continue;
+      ctx.save();
+      ctx.globalAlpha = fade;
+      drawMarker(m, m === selectedGroup);
+      ctx.restore();
     }
-    if (selectedGroup) drawSelectedRing(selectedGroup, now);
+    for (const m of markers) {
+      if (m === hoverGroup && m !== selectedGroup && !(m.orbitLod?.alpha > 0.5)) drawHoverRing(m);
+    }
+    if (selectedGroup && !(selectedGroup.orbitLod?.alpha > 0.5)) drawSelectedRing(selectedGroup, now);
 
-    drawLabels(markers, selected, selectedGroup, hoverGroup);
+    if (orbitLod.count) drawOrbitLod(markers, proj, decimalYear(new Date()), now);
+    if (!orbitLod.count) drawLabels(markers, selected, selectedGroup, hoverGroup);
     updateTooltipPosition();
     updateViewChip();
   }
@@ -3797,6 +4004,15 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
         });
         return;
       }
+      if (e.target.closest("#orbitZoomBtn")) {
+        const o = BY_ID.get(state.selectedId);
+        if (!o) return;
+        const model = orbitLodModel(o.system, decimalYear(new Date()));
+        if (!model) return;
+        const targetZoom = Math.min(MAIN_MAX_ZOOM, Math.max(state.camera.zoom, 130 / (model.maxR * AU_TO_LY * fitScale())));
+        animateTo({ az: state.camera.az, el: state.camera.el, zoom: targetZoom, target: [o.x_ly, o.y_ly, o.z_ly] }, 950);
+        return;
+      }
       if (e.target.closest("#showSystemBtn")) {
         const o = BY_ID.get(state.selectedId);
         if (o) openSystemView(o.system);
@@ -3971,6 +4187,78 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
       year,
       massesAssumed: !(primaryMass != null && secondaryMass != null),
     };
+  }
+
+  // Hierarchical models: every barycenter is a mass-weighted node of two
+  // children (a star or another barycenter) with a published relative orbit.
+  function hierarchyScene(system, year) {
+    const h = HIERARCHY_DATA[system];
+    if (!h) return null;
+    const infos = new Map();
+    for (const [id, leaf] of Object.entries(h.stars)) {
+      const obj = objectByName(leaf.catalog);
+      infos.set(id, {
+        id, kind: "star", name: obj ? obj.name : leaf.catalog, catalogName: leaf.catalog,
+        mass: Number.isFinite(leaf.mass) ? leaf.mass : (Number(obj?.mass_msun) || 1),
+        color: obj?.colour || "#dbe8ff", obj,
+      });
+    }
+    for (const b of h.barycenters) {
+      const a = infos.get(b.children[0]);
+      const c = infos.get(b.children[1]);
+      if (!a || !c) return null;
+      infos.set(b.id, {
+        id: b.id, kind: "bary", name: b.name, color: "#b8c9ea",
+        mass: a.mass + c.mass, children: b.children, orbit: b.orbit,
+      });
+    }
+    const root = infos.get(h.root);
+    if (!root || root.kind !== "bary") return null;
+    const barycenters = [];
+    let maxR = 0;
+    const place = (id, pos) => {
+      const info = infos.get(id);
+      info.position = pos;
+      if (info.kind === "star") return;
+      barycenters.push(info);
+      const [p, s] = info.children;
+      const ip = infos.get(p);
+      const is = infos.get(s);
+      const total = ip.mass + is.mass;
+      const orbit = { ...info.orbit };
+      const r = relativeOrbit({ ...orbit, aAU: orbit.aAU ?? orbit.aArcsec / (orbit.parallaxMas / 1000) }, orbitTrueAnomaly(orbit, year));
+      place(p, [pos[0] - (is.mass / total) * r[0], pos[1] - (is.mass / total) * r[1], pos[2] - (is.mass / total) * r[2]]);
+      place(s, [pos[0] + (ip.mass / total) * r[0], pos[1] + (ip.mass / total) * r[1], pos[2] + (ip.mass / total) * r[2]]);
+      const aAU = orbit.aAU ?? orbit.aArcsec / (orbit.parallaxMas / 1000);
+      maxR = Math.max(maxR, Math.hypot(...pos) + Math.max(ip.mass, is.mass) / total * aAU * (1 + orbit.e));
+    };
+    place(root.id, [0, 0, 0]);
+    return { system, year, root, infos, barycenters, maxR: Math.max(1, maxR) };
+  }
+
+  function orbitTrueAnomaly(orbit, year) {
+    const M = ((((year - orbit.T0) / orbit.period) % 1) + 1) % 1 * TAU;
+    const E = solveKepler(M, orbit.e);
+    return 2 * Math.atan2(Math.sqrt(1 + orbit.e) * Math.sin(E / 2), Math.sqrt(1 - orbit.e) * Math.cos(E / 2));
+  }
+
+  function hierarchyLocalCurves(scene, info) {
+    if (info._localCurves) return info._localCurves;
+    const ip = scene.infos.get(info.children[0]);
+    const is = scene.infos.get(info.children[1]);
+    const aAU = info.orbit.aAU ?? info.orbit.aArcsec / (info.orbit.parallaxMas / 1000);
+    const orbit = { ...info.orbit, aAU };
+    const total = ip.mass + is.mass;
+    const pa = [];
+    const pb = [];
+    const N = 128;
+    for (let k = 0; k < N; k += 1) {
+      const rel = relativeOrbit(orbit, (k / N) * TAU);
+      pa.push([(-is.mass / total) * rel[0], (-is.mass / total) * rel[1], (-is.mass / total) * rel[2]]);
+      pb.push([(ip.mass / total) * rel[0], (ip.mass / total) * rel[1], (ip.mass / total) * rel[2]]);
+    }
+    info._localCurves = [pa, pb];
+    return info._localCurves;
   }
 
   function objectByName(name) {
@@ -4157,7 +4445,50 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
       return;
     }
     const members = SYSTEM_MEMBERS.get(sysView.system) || [];
+    if (sysView.hierarchy) {
+      systemPanelEl.innerHTML = hierarchyPanelHTML(sysView.system, sysView.hierarchy);
+      return;
+    }
     systemPanelEl.innerHTML = systemPanelHTML(sysView.system, members, sysView.orbit, sysView.geometry);
+  }
+
+  function hierarchyPanelHTML(system, scene) {
+    const prop = (key, val) => `<div class="prop-row"><div class="prop-key">${key}</div><div class="prop-val">${val}</div></div>`;
+    const fmt = (v, digits = 3) => Number(v).toFixed(digits);
+    const leaves = [...scene.infos.values()].filter((n) => n.kind === "star");
+    const namedLeaves = new Set(leaves.map((n) => n.catalogName));
+    const extras = (SYSTEM_MEMBERS.get(system) || []).filter((o) => !namedLeaves.has(o.name));
+    const stars = leaves.map((n) => `<div class="system-member"><i style="--dot:${n.color}" aria-hidden="true"></i><span>${esc(n.id)} · ${esc(n.name)}</span><small>${fmt(n.mass)} M☉</small></div>`).join("");
+    const nodes = [...scene.barycenters].sort((a, b) => b.mass - a.mass).map((b) => {
+      const p = scene.infos.get(b.children[0]);
+      const s = scene.infos.get(b.children[1]);
+      const o = b.orbit;
+      const aAU = o.aAU ?? o.aArcsec / (o.parallaxMas / 1000);
+      const period = o.period < 1 ? `${fmt(o.period, 6)} yr (${fmt(o.period * 365.25, 2)} d)` : `${fmt(o.period, 3)} yr`;
+      return `<div class="hierarchy-node">
+        <div class="hierarchy-title"><i style="--dot:${b.color}" aria-hidden="true"></i>${esc(b.name)}<small>${fmt(b.mass, 3)} M☉</small></div>
+        <div class="system-sub">${esc(p.name)} + ${esc(s.name)} · relative orbit</div>
+        <div class="prop-list">
+          ${prop("Semi-major axis a", `${fmt(aAU, 4)} AU`)}
+          ${prop("Eccentricity e", fmt(o.e, 4))}
+          ${prop("Inclination i", `${fmt(o.i, 2)}°`)}
+          ${prop("Longitude of node Ω", `${fmt(o.node, 2)}°`)}
+          ${prop("Argument of periastron ω", `${fmt(o.omega, 2)}°`)}
+          ${prop("Periastron epoch T₀", fmt(o.T0, 3))}
+          ${prop("Orbital period P", period)}
+        </div>
+        <div class="source-line"><a class="source-link" href="${esc(o.referenceUrl || "https://crf.usno.navy.mil/wds-orb6")}" target="_blank" rel="noopener noreferrer">${esc(o.reference)} ↗</a>${o.note ? `<br>${esc(o.note)}` : ""}</div>
+      </div>`;
+    }).join("");
+    return `<div class="eyebrow">3D hierarchy</div>
+      <h3>${esc(system)}</h3>
+      <div class="system-sub">${leaves.length} plotted stars · ${scene.barycenters.length} named barycenters · positions for ${fmt(scene.year, 2)}</div>
+      <div class="section-label">Stars</div>
+      ${stars}
+      ${extras.length ? `<div class="notes">Also catalogued: ${extras.map((o) => esc(o.name)).join(", ")}. No relative orbit is included for these extra components.</div>` : ""}
+      <div class="section-label">Barycenters</div>
+      ${nodes}
+      <div class="notes">Each barycenter is the mass-weighted center of its two children. A barycenter that is itself a child moves on its parent orbit; the inner pair is drawn around its moving barycenter. Equal or adopted point positions are not invented: every drawn hierarchy uses published relative elements above.</div>`;
   }
 
   function updateSystemChrome() {
@@ -4258,12 +4589,14 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
     if (members.length < 2 && !directHost) return;
     const orbit = ORBIT_DATA[system] || null;
     const year = decimalYear(new Date());
+    const hierarchy = HIERARCHY_DATA[system] ? hierarchyScene(system, year) : null;
     sysPausedAt = performance.now();
     sysView = {
       system,
       orbit,
       year,
       geometry: orbit ? systemGeometry(orbit, year) : null,
+      hierarchy,
       cam: { ...SYSTEM_EARTH },
       previousFocus: document.activeElement,
       view: "system",
@@ -4554,14 +4887,16 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
     }
 
     const g = sysView.geometry;
-    if (!g) {
+    const hs = sysView.hierarchy;
+    if (!g && !hs) {
       systemModeEl.textContent = "Orbit unavailable";
       systemAnglesEl.textContent = "";
       return;
     }
 
     const basis = sysBasis();
-    const viewRadius = Math.max(1, g.maxR * 1.16);
+    const viewMaxR = hs ? hs.maxR : g.maxR;
+    const viewRadius = Math.max(1, viewMaxR * 1.16);
     const scale = (Math.min(sysW, sysH) / (2 * viewRadius)) * 0.82 * sysView.cam.zoom;
     const project = (p) => {
       const u = p[0] * basis.right[0] + p[1] * basis.right[1] + p[2] * basis.right[2];
@@ -4574,12 +4909,12 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
     systemAnglesEl.textContent = isEarth ? "N up · E left" : `Az ${(((sysView.cam.az / DEG) % 360 + 360) % 360).toFixed(0)}° · El ${(sysView.cam.el / DEG).toFixed(0)}°`;
 
     // Sky-plane distance rings.
-    const step = g.maxR > 60 ? 50 : g.maxR > 25 ? 20 : g.maxR > 12 ? 10 : 5;
+    const step = viewMaxR > 60 ? 50 : viewMaxR > 25 ? 20 : viewMaxR > 12 ? 10 : 5;
     sctx.save();
     sctx.lineWidth = 1;
     sctx.font = '9.5px "Cascadia Mono", Consolas, monospace';
     sctx.textBaseline = "middle";
-    for (let r = step; r <= g.maxR * 1.2; r += step) {
+    for (let r = step; r <= viewMaxR * 1.2; r += step) {
       sctx.beginPath();
       for (let k = 0; k <= 96; k += 1) {
         const a = (k / 96) * TAU;
@@ -4616,6 +4951,11 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
       sctx.fillText(axis.label, tip.x, tip.y - 10);
     }
     sctx.restore();
+
+    if (hs) {
+      drawHierarchySystem(hs, project, scale);
+      return;
+    }
 
     const primary = objectByName(sysView.orbit.primaryName);
     const secondary = objectByName(sysView.orbit.secondaryName);
@@ -4712,6 +5052,86 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
     sctx.fillText(`${barAU} AU`, bx, by - 8);
   }
 
+  function drawHierarchySystem(scene, project, scale) {
+    const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+
+    // Draw every published relative orbit around its own (moving) barycenter.
+    for (const node of scene.barycenters) {
+      const curves = hierarchyLocalCurves(scene, node);
+      for (let j = 0; j < 2; j += 1) {
+        const child = scene.infos.get(node.children[j]);
+        sctx.beginPath();
+        for (let k = 0; k < curves[j].length; k += 1) {
+          const p = project(add(node.position, curves[j][k]));
+          if (k === 0) sctx.moveTo(p.x, p.y);
+          else sctx.lineTo(p.x, p.y);
+        }
+        sctx.closePath();
+        sctx.strokeStyle = hexToRgba(child.kind === "star" ? child.color : "#9cb4e6", child.kind === "star" ? 0.58 : 0.34);
+        sctx.lineWidth = child.kind === "star" ? 1.3 : 1.05;
+        sctx.stroke();
+      }
+    }
+
+    sysView.hitStars = [];
+    for (const leaf of [...scene.infos.values()].filter((n) => n.kind === "star")) {
+      const pos = project(leaf.position);
+      sysView.hitStars.push({ name: leaf.catalogName, x: pos.x, y: pos.y });
+      const glow = sctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 24);
+      glow.addColorStop(0, hexToRgba(leaf.color, 0.33));
+      glow.addColorStop(1, hexToRgba(leaf.color, 0));
+      sctx.fillStyle = glow;
+      sctx.beginPath();
+      sctx.arc(pos.x, pos.y, 24, 0, TAU);
+      sctx.fill();
+      const core = sctx.createRadialGradient(pos.x - 1.5, pos.y - 1.8, 0.4, pos.x, pos.y, 5.2);
+      core.addColorStop(0, "#ffffff");
+      core.addColorStop(0.22, hexToRgba(leaf.color, 1));
+      core.addColorStop(1, leaf.color);
+      sctx.fillStyle = core;
+      sctx.beginPath();
+      sctx.arc(pos.x, pos.y, 5.0, 0, TAU);
+      sctx.fill();
+    }
+
+    // Named barycenters, including the root system barycenter.
+    sctx.font = '9px "Cascadia Mono", Consolas, monospace';
+    sctx.textAlign = "center";
+    sctx.textBaseline = "middle";
+    const labelNodes = [...scene.barycenters].sort((a, b) => b.mass - a.mass);
+    for (let i = 0; i < labelNodes.length; i += 1) {
+      const node = labelNodes[i];
+      const pos = project(node.position);
+      sctx.beginPath();
+      sctx.arc(pos.x, pos.y, 2.2, 0, TAU);
+      sctx.fillStyle = "rgba(196, 213, 245, 0.78)";
+      sctx.fill();
+      sctx.fillStyle = "rgba(163, 183, 222, 0.78)";
+      sctx.fillText(node.name, pos.x, pos.y + (i === 0 ? 24 : -15));
+    }
+
+    const barOptions = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100];
+    const barAU = barOptions.find((v) => v * scale >= 55) || barOptions[barOptions.length - 1];
+    const barPx = barAU * scale;
+    const bx = sysW - 24;
+    const by = sysH - 28;
+    sctx.strokeStyle = "rgba(220, 231, 255, 0.55)";
+    sctx.lineWidth = 1;
+    sctx.beginPath();
+    sctx.moveTo(bx - barPx, by);
+    sctx.lineTo(bx, by);
+    sctx.moveTo(bx - barPx, by - 4);
+    sctx.lineTo(bx - barPx, by + 4);
+    sctx.moveTo(bx, by - 4);
+    sctx.lineTo(bx, by + 4);
+    sctx.stroke();
+    sctx.fillStyle = "rgba(201, 216, 244, 0.68)";
+    sctx.font = '9.5px "Cascadia Mono", Consolas, monospace';
+    sctx.textAlign = "right";
+    sctx.textBaseline = "bottom";
+    sctx.fillText(`${barAU} AU`, bx, by - 8);
+  }
+
   function resetSystemEarthView() {
     if (!sysView) return;
     sysView.cam = { ...SYSTEM_EARTH };
@@ -4719,7 +5139,7 @@ window.ORBIT_DATA = {"Alpha Centauri AB":{"primaryName":"Rigil Kentaurus","secon
 
   function zoomSystem(factor) {
     if (!sysView) return;
-    sysView.cam.zoom = clamp(sysView.cam.zoom * factor, 0.55, 8);
+    sysView.cam.zoom = clamp(sysView.cam.zoom * factor, 0.55, 4096);
   }
 
   let lastSysClick = null;
