@@ -539,7 +539,7 @@
           "period": 59817.06,
           "reference": "Provisional outer orbit: catalog 3D positions + Kepler’s third law",
           "referenceUrl": "https://en.wikipedia.org/wiki/Epsilon_Indi",
-          "note": "No published six-element outer orbit is included for Epsilon Indi A around the Ba-Bb barycenter. This circular orbit is derived from the catalog 3D relative position at 2026.98 and the three masses (a ≈ 1460 AU). Treat it as provisional."
+          "note": "No published six-element outer orbit is included for Epsilon Indi A around the Ba-Bb barycenter. This circular orbit is derived from the catalog 3D relative position at 2026.98 and the three masses (a ≈ 1460 AU). Treat it as provisional. Mass-weighted barycenter: A sits 193 AU from the 0.869 M☉ barycenter; Ba-Bb sits 1267 AU from it (a = 1459.6 AU, m_BaBb = 0.115 M☉)."
         }
       }
     ]
