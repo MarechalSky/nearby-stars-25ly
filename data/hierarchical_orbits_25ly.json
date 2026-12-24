@@ -177,7 +177,7 @@
     ]
   },
   "Gliese 570": {
-    "root": "A-BC",
+    "root": "ABC-D",
     "stars": {
       "A": {
         "catalog": "Gliese 570 A",
@@ -190,6 +190,10 @@
       "C": {
         "catalog": "Gliese 570 C",
         "mass": 0.377
+      },
+      "D": {
+        "catalog": "Gliese 570 D",
+        "mass": 0.05
       }
     },
     "barycenters": [
@@ -231,6 +235,26 @@
           "reference": "ORB6 (USNO) · Kpp2020f (Gliese 570 A-BC; grade 5)",
           "referenceUrl": "https://crf.usno.navy.mil/wds-orb6",
           "note": "a = 86.7648 arcsec; the secondary node is the B-C barycenter. Gliese 570 D is outside this three-star hierarchy because no relative orbit is published."
+        }
+      },
+      {
+        "id": "ABC-D",
+        "name": "ABC-D Barycenter",
+        "children": [
+          "A-BC",
+          "D"
+        ],
+        "orbit": {
+          "aAU": 1500,
+          "e": 0,
+          "i": 0,
+          "node": 0,
+          "omega": 0,
+          "T0": 2026.98,
+          "period": 44990,
+          "reference": "Provisional outer orbit from the reported >1500 AU separation of Gliese 570 D",
+          "referenceUrl": "https://en.wikipedia.org/wiki/Gliese_570",
+          "note": "D is a T-type brown dwarf at >1500 AU projected separation; no complete published orbit exists. Face-on circular provisional orbit from that separation and mass."
         }
       }
     ]
@@ -575,6 +599,183 @@
           "reference": "ORB6 (USNO) · Sgr2000",
           "referenceUrl": "https://crf.usno.navy.mil/wds-orb6",
           "note": "Outer 822.6-day orbit from ORB6 BLA 10AB, applied to the inner-pair barycenter and the third star."
+        }
+      }
+    ]
+  },
+  "GJ 3522": {
+    "root": "AB-C",
+    "stars": {
+      "A": {
+        "catalog": "GJ 3522 A",
+        "mass": 0.2
+      },
+      "B": {
+        "catalog": "GJ 3522 B",
+        "mass": 0.2
+      },
+      "C": {
+        "catalog": "GJ 3522 C",
+        "mass": 0.2
+      }
+    },
+    "barycenters": [
+      {
+        "id": "A-B",
+        "name": "A-B Barycenter",
+        "children": [
+          "A",
+          "B"
+        ],
+        "orbit": {
+          "aAU": 0.064,
+          "e": 0,
+          "i": 0,
+          "node": 0,
+          "omega": 0,
+          "T0": 2026.98,
+          "period": 0.020807,
+          "reference": "Provisional inner orbit: published 7.6-day period; a from Kepler with assumed 0.6 M☉ total",
+          "referenceUrl": "https://en.wikipedia.org/wiki/GJ_3522",
+          "note": "The inner double-lined spectroscopic binary has P = 7.6 d. Its angular orbit has no published six-element solution; shown as a face-on circular provisional orbit with a≈0.064 AU."
+        }
+      },
+      {
+        "id": "AB-C",
+        "name": "AB-C Barycenter",
+        "children": [
+          "A-B",
+          "C"
+        ],
+        "orbit": {
+          "aAU": 2.65813,
+          "e": 0.7723,
+          "i": 123.1,
+          "node": 279.89,
+          "omega": 19.9,
+          "T0": 2006.434,
+          "period": 5.534,
+          "reference": "ORB6 (USNO) · Msn2023",
+          "referenceUrl": "https://crf.usno.navy.mil/wds-orb6",
+          "note": "Outer 5.53-year orbit from ORB6 DEL 2, applied to the inner-pair barycenter and the third star. Masses are assumed equal because the catalog values are missing."
+        }
+      }
+    ]
+  },
+  "Gliese 105": {
+    "root": "AC-B",
+    "stars": {
+      "A": {
+        "catalog": "Gliese 105 A",
+        "mass": 0.8
+      },
+      "C": {
+        "catalog": "Gliese 105 C",
+        "mass": 0.0973
+      },
+      "B": {
+        "catalog": "Gliese 105 B",
+        "mass": 0.277
+      }
+    },
+    "barycenters": [
+      {
+        "id": "A-C",
+        "name": "A-C Barycenter",
+        "children": [
+          "A",
+          "C"
+        ],
+        "orbit": {
+          "aAU": 16.06,
+          "e": 0.617,
+          "i": 47.17,
+          "node": 126.7,
+          "omega": 135.3,
+          "T0": 2018.278,
+          "period": 68.0,
+          "reference": "An et al. 2025 / Dedrick et al. 2025 (GJ 105 AC)",
+          "referenceUrl": "https://en.wikipedia.org/wiki/Gliese_105",
+          "note": "P = 68.0 yr; a = 16.06 AU; i = 47.17°; Ω = 126.7°; T₀ = JD 2458221. The published periastron argument is for the primary, so the secondary-relative convention is approximated."
+        }
+      },
+      {
+        "id": "AC-B",
+        "name": "AC-B Barycenter",
+        "children": [
+          "A-C",
+          "B"
+        ],
+        "orbit": {
+          "aAU": 1200,
+          "e": 0,
+          "i": 0,
+          "node": 0,
+          "omega": 0,
+          "T0": 2026.98,
+          "period": 38354,
+          "reference": "Provisional outer orbit from the measured 165″ (≈1200 AU) A-B separation",
+          "referenceUrl": "https://en.wikipedia.org/wiki/Gliese_105",
+          "note": "Gliese 105 B is ~165″ from A, about 1200 AU. No complete published orbit exists; circular provisional orbit from that separation and the real masses."
+        }
+      }
+    ]
+  },
+  "Gliese 667": {
+    "root": "AB-C",
+    "stars": {
+      "A": {
+        "catalog": "Gliese 667 A",
+        "mass": 0.73
+      },
+      "B": {
+        "catalog": "Gliese 667 B",
+        "mass": 0.45
+      },
+      "C": {
+        "catalog": "Gliese 667 C",
+        "mass": 0.31
+      }
+    },
+    "barycenters": [
+      {
+        "id": "A-B",
+        "name": "A-B Barycenter",
+        "children": [
+          "A",
+          "B"
+        ],
+        "orbit": {
+          "aAU": 13.22553,
+          "e": 0.57374,
+          "i": 127.662,
+          "node": 133.574,
+          "omega": 68.451,
+          "T0": 1933.752,
+          "period": 42.152,
+          "reference": "ORB6 (USNO) · Msn2023",
+          "referenceUrl": "https://crf.usno.navy.mil/wds-orb6",
+          "note": "ORB6 A-B visual orbit."
+        }
+      },
+      {
+        "id": "AB-C",
+        "name": "AB-C Barycenter",
+        "children": [
+          "A-B",
+          "C"
+        ],
+        "orbit": {
+          "aAU": 518.44,
+          "e": 0.907526,
+          "i": 74.5799,
+          "node": 99.0314,
+          "omega": 273.7521,
+          "T0": 1717.194575,
+          "period": 2055.785396,
+          "reference": "ORB6 HJ 4935 AC (adjusted provisional outer orbit for C around the A-B barycenter)",
+          "referenceUrl": "https://crf.usno.navy.mil/wds-orb6",
+          "note": "C at ~29–33″ is orbiting the A-B pair. ORB6’s published A-C relative orbit is used as a provisional outer orbit about the A-B barycenter; the A-B wobble is not explicitly removed."
         }
       }
     ]
