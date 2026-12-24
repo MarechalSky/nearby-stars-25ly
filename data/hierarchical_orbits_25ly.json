@@ -236,7 +236,7 @@
     ]
   },
   "V1054 Ophiuchi": {
-    "root": "A-B",
+    "root": "AB-G643-vB8",
     "stars": {
       "A": {
         "catalog": "Gliese 644 A",
@@ -249,6 +249,14 @@
       "Bb": {
         "catalog": "Gliese 644 Bb",
         "mass": 0.3143
+      },
+      "G643": {
+        "catalog": "Gliese 643",
+        "mass": 0.207
+      },
+      "vB8": {
+        "catalog": "vB 8",
+        "mass": 0.0914
       }
     },
     "barycenters": [
@@ -290,6 +298,283 @@
           "reference": "Mason 2023 / Ségransan et al. 2000 (V1054 Ophiuchi A-B)",
           "referenceUrl": "https://en.wikipedia.org/wiki/V1054_Ophiuchi",
           "note": "P = 1.71741 yr; a = 0.22949 arcsec; the secondary node is the Ba-Bb barycenter."
+        }
+      },
+      {
+        "id": "AB-G643",
+        "name": "A-B-G643 Barycenter",
+        "children": [
+          "A-B",
+          "G643"
+        ],
+        "orbit": {
+          "aAU": 468.74,
+          "e": 0,
+          "i": 180.0,
+          "node": 0,
+          "omega": 0,
+          "T0": 865.57,
+          "period": 8958.13,
+          "reference": "Provisional wide orbit: Gaia DR3 positions + masses",
+          "referenceUrl": "https://en.wikipedia.org/wiki/V1054_Ophiuchi",
+          "note": "Gliese 643 has no published orbit; provisional circular orbit from its measured 72″ separation and the real masses (a = 469 AU)."
+        }
+      },
+      {
+        "id": "AB-G643-vB8",
+        "name": "A-B-G643-vB8 Barycenter",
+        "children": [
+          "AB-G643",
+          "vB8"
+        ],
+        "orbit": {
+          "aAU": 1571.93,
+          "e": 0,
+          "i": 0.0,
+          "node": 0,
+          "omega": 0,
+          "T0": -20754.58,
+          "period": 53153.12,
+          "reference": "Provisional wide orbit: Gaia DR3 positions + masses",
+          "referenceUrl": "https://en.wikipedia.org/wiki/V1054_Ophiuchi",
+          "note": "vB 8 (V1054 Ophiuchi C) has no published orbit; provisional circular orbit from its measured 220″ separation and the real masses (a = 1572 AU)."
+        }
+      }
+    ]
+  },
+  "36 Ophiuchi": {
+    "root": "AB-C",
+    "stars": {
+      "A": {
+        "catalog": "Guniibuu",
+        "mass": 0.85
+      },
+      "B": {
+        "catalog": "36 Ophiuchi B",
+        "mass": 0.85
+      },
+      "C": {
+        "catalog": "36 Ophiuchi C",
+        "mass": 0.71
+      }
+    },
+    "barycenters": [
+      {
+        "id": "A-B",
+        "name": "A-B Barycenter",
+        "children": [
+          "A",
+          "B"
+        ],
+        "orbit": {
+          "aAU": 77.3986,
+          "e": 0.916,
+          "i": 99.794,
+          "node": 94.155,
+          "omega": 89.8,
+          "T0": 1677.86,
+          "period": 470.9,
+          "reference": "ORB6 (USNO) · Irw1996",
+          "referenceUrl": "https://crf.usno.navy.mil/wds-orb6",
+          "note": "ORB6 visual-binary orbit."
+        }
+      },
+      {
+        "id": "AB-C",
+        "name": "AB-C Barycenter",
+        "children": [
+          "A-B",
+          "C"
+        ],
+        "orbit": {
+          "aAU": 4360.904,
+          "e": 0,
+          "i": 179.894,
+          "node": 0,
+          "omega": 0,
+          "T0": 40116.498,
+          "period": 185505.26,
+          "reference": "Provisional outer orbit: catalog 3D positions + Kepler’s third law",
+          "referenceUrl": "https://en.wikipedia.org/wiki/36_Ophiuchi",
+          "note": "No published six-element orbit is available for 36 Ophiuchi C around AB. This circular orbit is derived from the catalog 3D relative position at 2026.98 and the three published component masses (a ≈ 4361 AU). Treat it as provisional."
+        }
+      }
+    ]
+  },
+  "Omicron2 Eridani": {
+    "root": "A-BC",
+    "stars": {
+      "A": {
+        "catalog": "Keid",
+        "mass": 0.84
+      },
+      "B": {
+        "catalog": "Omicron2 Eridani B",
+        "mass": 0.573
+      },
+      "C": {
+        "catalog": "Omicron2 Eridani C",
+        "mass": 0.2036
+      }
+    },
+    "barycenters": [
+      {
+        "id": "B-C",
+        "name": "B-C Barycenter",
+        "children": [
+          "B",
+          "C"
+        ],
+        "orbit": {
+          "aAU": 34.49267,
+          "e": 0.4141,
+          "i": 107.98,
+          "node": 151.58,
+          "omega": 321.2,
+          "T0": 1848.78888,
+          "period": 233.2,
+          "reference": "ORB6 (USNO) · WSI2021",
+          "referenceUrl": "https://crf.usno.navy.mil/wds-orb6",
+          "note": "ORB6 visual-binary orbit (40 Eridani B-C)."
+        }
+      },
+      {
+        "id": "A-BC",
+        "name": "A-BC Barycenter",
+        "children": [
+          "A",
+          "B-C"
+        ],
+        "orbit": {
+          "aAU": 412.693,
+          "e": 0,
+          "i": 179.986,
+          "node": 0,
+          "omega": 0,
+          "T0": 3895.621,
+          "period": 6593.843,
+          "reference": "Provisional outer orbit: catalog 3D positions + Kepler’s third law",
+          "referenceUrl": "https://en.wikipedia.org/wiki/40_Eridani",
+          "note": "No complete published orbit is available for 40 Eridani A around BC (~400 AU and ~8000 yr are quoted). This circular orbit is derived from the catalog 3D relative position at 2026.98 and the three masses (a ≈ 413 AU, P ≈ 6594 yr). Treat it as provisional."
+        }
+      }
+    ]
+  },
+  "Epsilon Indi": {
+    "root": "A-BaBb",
+    "stars": {
+      "A": {
+        "catalog": "Epsilon Indi A",
+        "mass": 0.754
+      },
+      "Ba": {
+        "catalog": "Epsilon Indi Ba",
+        "mass": 0.065
+      },
+      "Bb": {
+        "catalog": "Epsilon Indi Bb",
+        "mass": 0.05
+      }
+    },
+    "barycenters": [
+      {
+        "id": "Ba-Bb",
+        "name": "Ba-Bb Barycenter",
+        "children": [
+          "Ba",
+          "Bb"
+        ],
+        "orbit": {
+          "aAU": 2.40712,
+          "e": 0.54042,
+          "i": 77.082,
+          "node": 147.959,
+          "omega": 328.27,
+          "T0": 1999.136,
+          "period": 11.0197,
+          "reference": "Chen et al. 2022, AJ 163, 288, doi:10.3847/1538-3881/ac66d2",
+          "referenceUrl": "https://doi.org/10.3847/1538-3881/ac66d2",
+          "omegaShift": 180.0,
+          "note": "Ba–Bb relative orbit. Published ω = 328.27°; our viewer applies a +180° convention shift for this row so the plotted secondary matches the published relative astrometry. T₀ was derived from the 2008.915 position (0.39126″, PA 160.569°). Plotted with a +180° omega convention shift."
+        }
+      },
+      {
+        "id": "A-BaBb",
+        "name": "A-BaBb Barycenter",
+        "children": [
+          "A",
+          "Ba-Bb"
+        ],
+        "orbit": {
+          "aAU": 1459.565,
+          "e": 0,
+          "i": 179.942,
+          "node": 0,
+          "omega": 0,
+          "T0": 16710.515,
+          "period": 59817.06,
+          "reference": "Provisional outer orbit: catalog 3D positions + Kepler’s third law",
+          "referenceUrl": "https://en.wikipedia.org/wiki/Epsilon_Indi",
+          "note": "No published six-element outer orbit is included for Epsilon Indi A around the Ba-Bb barycenter. This circular orbit is derived from the catalog 3D relative position at 2026.98 and the three masses (a ≈ 1460 AU). Treat it as provisional."
+        }
+      }
+    ]
+  },
+  "EZ Aquarii": {
+    "root": "AB-C",
+    "stars": {
+      "A": {
+        "catalog": "EZ Aquarii A",
+        "mass": 0.11
+      },
+      "B": {
+        "catalog": "EZ Aquarii B",
+        "mass": 0.11
+      },
+      "C": {
+        "catalog": "EZ Aquarii C",
+        "mass": 0.1
+      }
+    },
+    "barycenters": [
+      {
+        "id": "A-B",
+        "name": "A-B Barycenter",
+        "children": [
+          "A",
+          "B"
+        ],
+        "orbit": {
+          "aAU": 0.03,
+          "e": 0,
+          "i": 117.0,
+          "node": 0,
+          "omega": 0,
+          "T0": 1997.961,
+          "period": 0.010366927,
+          "reference": "Popova 2016 / ORB6 Gl 866Aa,Ab: P = 3.78652 d, a = 0.030 AU, i ≈ 117°",
+          "referenceUrl": "https://en.wikipedia.org/wiki/EZ_Aquarii",
+          "note": "Inner spectroscopic pair. Node and ω are not published; they are set to zero and the circular orientation is provisional. T₀ is taken from the ORB6 epoch (MJD 50799.808)."
+        }
+      },
+      {
+        "id": "AB-C",
+        "name": "AB-C Barycenter",
+        "children": [
+          "A-B",
+          "C"
+        ],
+        "orbit": {
+          "aAU": 1.1829,
+          "e": 0.439,
+          "i": 112.6,
+          "node": 341.2,
+          "omega": 158.7,
+          "T0": 2000.7277207392192,
+          "period": 2.2521560574948665,
+          "reference": "ORB6 (USNO) · Sgr2000",
+          "referenceUrl": "https://crf.usno.navy.mil/wds-orb6",
+          "note": "Outer 822.6-day orbit from ORB6 BLA 10AB, applied to the inner-pair barycenter and the third star."
         }
       }
     ]
