@@ -796,14 +796,40 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: 0.02em;
 }
 
-.settings-pop {
-  padding: 8px 10px;
+.settings-drawer {
+  position: absolute;
+  top: 14px;
+  right: 58px;
+  z-index: 1;
+  width: 210px;
+  padding: 13px 14px 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgba(4, 10, 22, 0.94);
+  border-radius: 12px;
+  background: rgba(4, 10, 22, 0.9);
   color: #cbdaf6;
   font-size: 11px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  box-shadow: -12px 12px 36px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateX(calc(100% + 86px));
+  pointer-events: none;
+  transition: transform 470ms cubic-bezier(0.16, 0.82, 0.24, 1.08), opacity 210ms ease;
+  will-change: transform, opacity;
+}
+
+.settings-drawer.open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.settings-kicker {
+  margin-bottom: 9px;
+  color: #8fa8d5;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .settings-option {
@@ -1932,12 +1958,23 @@ input[type="range"]::-moz-range-thumb {
             </svg>
           </button>
           <button class="icon-btn text" id="toggleLabels" type="button" aria-label="Toggle map labels" aria-pressed="true" title="Toggle map labels">Aa</button>
-          <button class="icon-btn wide" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settingsPop" title="Map settings">Settings</button>
-          <div class="settings-pop" id="settingsPop" hidden>
-            <label class="settings-option"><input type="checkbox" id="showSunLines"> Show Lines</label>
-          </div>
-          <button class="icon-btn wide" id="exportSvg" type="button" title="Export the current star map as an SVG vector infographic">Export SVG</button>
+          <button class="icon-btn" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settingsPop" aria-label="Open map settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.1"/>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.15.36.47.63.87.79H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.21Z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="exportSvg" type="button" aria-label="Export SVG" title="Export the current star map as an SVG vector infographic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5"/>
+              <path d="m5 12 7-7 7 7"/>
+            </svg>
+          </button>
         </div>
+        <aside class="settings-drawer" id="settingsPop" aria-hidden="true" aria-label="Map settings">
+          <div class="settings-kicker">Map settings</div>
+          <label class="settings-option"><input type="checkbox" id="showSunLines"> Show Lines</label>
+        </aside>
 
         <div class="tooltip" id="tooltip" hidden></div>
         <div class="stage-hint">Drag to orbit<span>·</span>Scroll to zoom<span>·</span>Shift-drag to pan</div>
@@ -3864,8 +3901,10 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
       ctx.save();
       ctx.lineWidth = 0.72;
       for (const m of markers) {
+        const ground = proj.project([m.lead.x_ly, m.lead.y_ly, 0]);
         ctx.beginPath();
         ctx.moveTo(origin.x, origin.y);
+        ctx.lineTo(ground.x, ground.y);
         ctx.lineTo(m.p.x, m.p.y);
         ctx.strokeStyle = hexToRgba(m.lead.colour || "#dbe8ff", 0.3);
         ctx.stroke();
@@ -4153,8 +4192,9 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
       toggleLabelsEl.setAttribute("aria-pressed", String(state.labels));
     });
     settingsBtnEl.addEventListener("click", () => {
-      const open = settingsPopEl.hidden;
-      settingsPopEl.hidden = !open;
+      const open = !settingsPopEl.classList.contains("open");
+      settingsPopEl.classList.toggle("open", open);
+      settingsPopEl.setAttribute("aria-hidden", String(!open));
       settingsBtnEl.setAttribute("aria-expanded", String(open));
     });
     showSunLinesEl.addEventListener("change", () => {
@@ -4187,7 +4227,19 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
   }
 
   function exportSVG() {
-    const proj = makeProjector();
+    // Keep the current camera angle, but export the complete 25-ly disk:
+    // transparent background, centred, at fit scale (independent of zoom/pan).
+    const basis = cameraBasis();
+    const scale = fitScale();
+    const proj = {
+      basis,
+      scale,
+      project(p) {
+        const u = p[0] * basis.right[0] + p[1] * basis.right[1] + p[2] * basis.right[2];
+        const v = p[0] * basis.up[0] + p[1] * basis.up[1] + p[2] * basis.up[2];
+        return { x: W / 2 + u * scale, y: H / 2 - v * scale, depth: p[0] * basis.dir[0] + p[1] * basis.dir[1] + p[2] * basis.dir[2] };
+      },
+    };
     const origin = proj.project([0, 0, 0]);
     const visible = visibleObjects();
     const markers = buildGroups(visible).map((g) => ({ ...g, p: proj.project([g.lead.x_ly, g.lead.y_ly, g.lead.z_ly]) }));
@@ -4195,8 +4247,6 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
     const pts = (arr) => arr.map((p) => `${n(p.x)},${n(p.y)}`).join(" ");
     const parts = [];
     parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`);
-    parts.push(`<defs><radialGradient id="bg" cx="50%" cy="42%" r="78%"><stop offset="0" stop-color="#111e37"/><stop offset="0.42" stop-color="#0a1324"/><stop offset="1" stop-color="#04070e"/></radialGradient></defs>`);
-    parts.push(`<rect width="${W}" height="${H}" fill="url(#bg)"/>`);
     parts.push(`<g fill="none" stroke-linejoin="round" stroke-linecap="round">`);
     parts.push(`<circle cx="${n(origin.x)}" cy="${n(origin.y)}" r="${n(25 * proj.scale)}" stroke="#80a4ff" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="2 6"/>`);
     for (const radius of [5, 10, 15, 20, 25]) {
@@ -4229,7 +4279,10 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
     }
     if (state.showSunLines) {
       parts.push(`<g stroke-width="0.72" fill="none">`);
-      for (const m of markers) parts.push(`<line x1="${n(origin.x)}" y1="${n(origin.y)}" x2="${n(m.p.x)}" y2="${n(m.p.y)}" stroke="${esc(m.lead.colour || "#dbe8ff")}" stroke-opacity="0.3"/>`);
+      for (const m of markers) {
+        const ground = proj.project([m.lead.x_ly, m.lead.y_ly, 0]);
+        parts.push(`<polyline points="${n(origin.x)},${n(origin.y)} ${n(ground.x)},${n(ground.y)} ${n(m.p.x)},${n(m.p.y)}" stroke="${esc(m.lead.colour || "#dbe8ff")}" stroke-opacity="0.3"/>`);
+      }
       parts.push(`</g>`);
     }
     parts.push(`<g>`);
@@ -4934,26 +4987,16 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
     const starColor = obj ? obj.colour : "#fdf2c6";
 
     // Planet orbits take the host star's palette colour. Each orbit has a
-    // graded, comet-like trail toward the planet; hover (or select) makes it
-    // fully opaque.
+    // graded, one-sided comet-like trail; hovering the planet OR its orbit
+    // eases the full orbit in/out to an opaque, slightly bolder stroke.
     host.planets.forEach((planet, index) => {
       const geo = sysView.planetGeometry[index];
       const active = sysView.activePlanet === planet.id;
-      const highlighted = active || sysView.hoverPlanet === planet.id;
+      const hovered = active || sysView.hoverPlanet === planet.id;
       const N = geo.points.length;
-      if (highlighted) {
-        sctx.beginPath();
-        for (let k = 0; k < N; k += 1) {
-          const p = project(geo.points[k]);
-          if (k === 0) sctx.moveTo(p.x, p.y);
-          else sctx.lineTo(p.x, p.y);
-        }
-        sctx.closePath();
-        sctx.strokeStyle = hexToRgba(starColor, planet.confirmed ? 1 : 0.86);
-        sctx.lineWidth = 2.0;
-        sctx.stroke();
-        return;
-      }
+      const screenPts = geo.points.map((p) => project(p));
+      sysView.hitOrbits.push({ id: planet.id, points: screenPts });
+      const hoverBlend = planetOrbitHoverBlend(planet.id, hovered);
       let currentIndex = 0;
       let bestDist = Infinity;
       for (let k = 0; k < N; k += 1) {
@@ -4962,8 +5005,8 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
       }
       for (let k = 0; k < N; k += 1) {
         const j = (k + 1) % N;
-        const a = project(geo.points[k]);
-        const b = project(geo.points[j]);
+        const a = screenPts[k];
+        const b = screenPts[j];
         const behind = (((currentIndex - k) / N) % 1 + 1) % 1;
         const trail = behind < 0.62 ? 0.5 + 0.5 * Math.cos(Math.PI * behind / 0.62) : 0;
         const alpha = planet.confirmed ? 0.12 + 0.86 * trail : 0.06 + 0.52 * trail;
@@ -4972,6 +5015,17 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
         sctx.lineTo(b.x, b.y);
         sctx.strokeStyle = hexToRgba(starColor, alpha);
         sctx.lineWidth = 1.0;
+        sctx.stroke();
+      }
+      if (hoverBlend > 0.01) {
+        sctx.beginPath();
+        for (let k = 0; k < N; k += 1) {
+          if (k === 0) sctx.moveTo(screenPts[k].x, screenPts[k].y);
+          else sctx.lineTo(screenPts[k].x, screenPts[k].y);
+        }
+        sctx.closePath();
+        sctx.strokeStyle = hexToRgba(starColor, hoverBlend * (planet.confirmed ? 1 : 0.86));
+        sctx.lineWidth = 1.0 + hoverBlend;
         sctx.stroke();
       }
     });
@@ -5082,6 +5136,7 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
     sctx.restore();
 
     sysView.hitPlanets = [];
+    sysView.hitOrbits = [];
     sysView.hitStars = [];
     sysView.hitHost = null;
     if (sysView.view === "star") {
@@ -5368,40 +5423,40 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
         const N = 192;
         let currentIndex = 0;
         let best = Infinity;
+        const screenPts = [];
         for (let k = 0; k < N; k += 1) {
           const p = relativeOrbit(planet, (k / N) * TAU);
           const d = Math.hypot(p[0] - geo.current[0], p[1] - geo.current[1], p[2] - geo.current[2]);
           if (d < best) { best = d; currentIndex = k; }
+          screenPts.push(project([pos[0] + p[0], pos[1] + p[1], pos[2] + p[2]]));
         }
         const highlighted = sysView.hoverPlanet === planet.id;
-        if (highlighted) {
+        sysView.hitOrbits.push({ id: planet.id, points: screenPts });
+        const hoverBlend = planetOrbitHoverBlend(planet.id, highlighted);
+        for (let k = 0; k < N; k += 1) {
+          const pa = screenPts[k];
+          const pb = screenPts[(k + 1) % N];
+          const behind = (((currentIndex - k) / N) % 1 + 1) % 1;
+          const trail = behind < 0.62 ? 0.5 + 0.5 * Math.cos(Math.PI * behind / 0.62) : 0;
+          const alpha = fade * (planet.confirmed ? 0.14 + 0.78 * trail : 0.08 + 0.5 * trail);
+          sctx.beginPath();
+          sctx.moveTo(pa.x, pa.y);
+          sctx.lineTo(pb.x, pb.y);
+          sctx.strokeStyle = hexToRgba(color, alpha);
+          sctx.lineWidth = 1.0;
+          sctx.stroke();
+        }
+        if (hoverBlend > 0.01) {
           sctx.beginPath();
           for (let k = 0; k < N; k += 1) {
-            const r = relativeOrbit(planet, (k / N) * TAU);
-            const p = project([pos[0] + r[0], pos[1] + r[1], pos[2] + r[2]]);
+            const p = screenPts[k];
             if (k === 0) sctx.moveTo(p.x, p.y);
             else sctx.lineTo(p.x, p.y);
           }
           sctx.closePath();
-          sctx.strokeStyle = hexToRgba(color, planet.confirmed ? 1 : 0.8);
-          sctx.lineWidth = 2.0;
+          sctx.strokeStyle = hexToRgba(color, hoverBlend * (planet.confirmed ? 1 : 0.86));
+          sctx.lineWidth = 1.0 + hoverBlend;
           sctx.stroke();
-        } else {
-          for (let k = 0; k < N; k += 1) {
-            const a = relativeOrbit(planet, (k / N) * TAU);
-            const b = relativeOrbit(planet, ((k + 1) / N) * TAU);
-            const pa = project([pos[0] + a[0], pos[1] + a[1], pos[2] + a[2]]);
-            const pb = project([pos[0] + b[0], pos[1] + b[1], pos[2] + b[2]]);
-            const behind = (((currentIndex - k) / N) % 1 + 1) % 1;
-            const trail = behind < 0.62 ? 0.5 + 0.5 * Math.cos(Math.PI * behind / 0.62) : 0;
-            const alpha = fade * (planet.confirmed ? 0.14 + 0.78 * trail : 0.08 + 0.5 * trail);
-            sctx.beginPath();
-            sctx.moveTo(pa.x, pa.y);
-            sctx.lineTo(pb.x, pb.y);
-            sctx.strokeStyle = hexToRgba(color, alpha);
-            sctx.lineWidth = 1.0;
-            sctx.stroke();
-          }
         }
         const cur = project([pos[0] + geo.current[0], pos[1] + geo.current[1], pos[2] + geo.current[2]]);
         sysView.hitPlanets.push({ id: planet.id, hostName: host.star, x: cur.x, y: cur.y });
@@ -5451,6 +5506,37 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
     return best;
   }
 
+  function hitSystemOrbit(x, y) {
+    let best = null;
+    let bestDist = 5.5;
+    for (const orbit of sysView.hitOrbits || []) {
+      const pts = orbit.points;
+      for (let k = 0; k < pts.length; k += 1) {
+        const a = pts[k];
+        const b = pts[(k + 1) % pts.length];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy;
+        if (len2 < 1e-6) continue;
+        const t = clamp(((x - a.x) * dx + (y - a.y) * dy) / len2, 0, 1);
+        const d = Math.hypot(x - (a.x + t * dx), y - (a.y + t * dy));
+        if (d < bestDist) { bestDist = d; best = orbit; }
+      }
+    }
+    return best;
+  }
+
+  // Smooth "pull out" of the hovered planet's full orbit.
+  function planetOrbitHoverBlend(id, targetOn) {
+    if (!sysView.orbitHover) sysView.orbitHover = new Map();
+    const prev = sysView.orbitHover.get(id) || 0;
+    const target = targetOn ? 1 : 0;
+    let next = prev + (target - prev) * 0.18;
+    if (Math.abs(next - target) < 0.004) next = target;
+    sysView.orbitHover.set(id, next);
+    return next;
+  }
+
   function bindSystemInput() {
     systemBackEl.addEventListener("click", closeSystemView);
     systemEarthViewEl.addEventListener("click", resetSystemEarthView);
@@ -5477,7 +5563,7 @@ window.EXO_ARCHIVE = {"Barnard's Star":[{"id":"barnard-b","name":"Barnard b","al
     systemCanvas.addEventListener("pointermove", (e) => {
       if (!sysView || (sysView.view !== "star" && sysView.view !== "system")) return;
       const rect = systemCanvas.getBoundingClientRect();
-      const planet = hitSystemPlanet(e.clientX - rect.left, e.clientY - rect.top);
+      const planet = hitSystemPlanet(e.clientX - rect.left, e.clientY - rect.top) || hitSystemOrbit(e.clientX - rect.left, e.clientY - rect.top);
       sysView.hoverPlanet = planet ? planet.id : null;
       systemCanvas.style.cursor = planet ? "pointer" : sysDrag ? "grabbing" : "grab";
     });
